@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>แบบทดสอบท้ายบท | เคมี เล่ม 4</title>
+  <title>แบบทดสอบเก็บคะแนน 10 ข้อ | เคมี เล่ม 4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page-theme="quiz" data-title-th="แบบทดสอบท้ายบท | เคมี เล่ม 4" data-title-en="Review Quiz | Chemistry Vol. 4">
+<body data-page-theme="quiz" data-title-th="แบบทดสอบเก็บคะแนน 10 ข้อ | เคมี เล่ม 4" data-title-en="10-Question Graded Quiz | Chemistry Vol. 4">
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
@@ -37,57 +37,92 @@
   <section class="page-header">
     <div class="container">
       <span class="chapter-tag tag-ch11">
-        <span class="lang-th">Interactive Quiz • 16 ข้อ</span>
-        <span class="lang-en">Interactive Quiz • 16 Questions</span>
+        <span class="lang-th">🏆 ระบบให้คะแนนอัตโนมัติ • ชุดเก็บคะแนน 10 ข้อ (10 คะแนน)</span>
+        <span class="lang-en">🏆 Auto-Grading System • 10-Question Graded Test (10 pts)</span>
       </span>
       <h1>
-        <span class="lang-th">แบบทดสอบทบทวน เคมี เล่ม 4</span>
-        <span class="lang-en">Chemistry Vol. 4 Review Quiz</span>
+        <span class="lang-th">แบบทดสอบเก็บคะแนน เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry Vol. 4 Graded Quiz</span>
       </h1>
       <p>
-        <span class="lang-th">คลิกเลือกคำตอบที่ถูกต้องที่สุด ระบบจะตรวจคะแนนและแสดงคำอธิบายเฉลยให้ทันที</span>
-        <span class="lang-en">Select the best answer for each question to receive instant scoring and detailed explanations.</span>
+        <span class="lang-th">เลือกคำตอบให้ครบทั้ง 10 ข้อ ระบบจะคำนวณคะแนน เปอร์เซ็นต์ ระดับคุณภาพ (ผ่านเกณฑ์ ≥ 7/10) และส่งคะแนนเข้าระบบนักเรียน/Google Sheets ได้ทันที</span>
+        <span class="lang-en">Answer all 10 questions to receive your automatic score, percentage, mastery level (Pass ≥ 7/10), and one-click Google Sheets score submission.</span>
       </p>
     </div>
   </section>
 
   <main class="container section">
-    <!-- Filter & Score Banner -->
+    <!-- Student Info Card for Graded Quiz -->
+    <section class="tool-card" style="margin-bottom:1.5rem;">
+      <span class="chapter-tag tag-tool">
+        <span class="lang-th">👩‍🎓 ข้อมูลผู้ทำแบบทดสอบ (สำหรับบันทึกคะแนน)</span>
+        <span class="lang-en">👩‍🎓 Student Info (For Score Recording)</span>
+      </span>
+      <div class="form-grid" style="margin-bottom:0.25rem;">
+        <div>
+          <label class="field-label" for="quizStuNo"><span class="lang-th">เลขที่ / รหัสนักเรียน</span><span class="lang-en">Student ID / No.</span></label>
+          <input type="text" id="quizStuNo" placeholder="เช่น เลขที่ 5">
+        </div>
+        <div>
+          <label class="field-label" for="quizStuName"><span class="lang-th">ชื่อ - นามสกุล</span><span class="lang-en">Full Name</span></label>
+          <input type="text" id="quizStuName" placeholder="เช่น นางสาวสมหญิง รักเรียน">
+        </div>
+        <div>
+          <label class="field-label" for="quizStuClass"><span class="lang-th">ชั้น / ห้อง</span><span class="lang-en">Class / Room</span></label>
+          <input type="text" id="quizStuClass" placeholder="เช่น ม.5/1">
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Mode Filter Pills -->
     <div class="filter-pills">
-      <button type="button" class="pill active" data-quiz-filter="all">
-        <span class="lang-th">รวมทั้งหมด (16 ข้อ)</span>
-        <span class="lang-en">All Questions (16)</span>
+      <button type="button" class="pill active" data-quiz-filter="exam10">
+        <span class="lang-th">🏆 ชุดเก็บคะแนน (10 ข้อ • 10 คะแนน)</span>
+        <span class="lang-en">🏆 Graded Test (10 Qs • 10 pts)</span>
       </button>
       <button type="button" class="pill" data-quiz-filter="ch10">
-        <span class="lang-th">เฉพาะบทที่ 10 กรด-เบส (8 ข้อ)</span>
+        <span class="lang-th">บทที่ 10 กรด-เบส (8 ข้อ)</span>
         <span class="lang-en">Ch.10 Acids &amp; Bases (8)</span>
       </button>
       <button type="button" class="pill" data-quiz-filter="ch11">
-        <span class="lang-th">เฉพาะบทที่ 11 เคมีไฟฟ้า (8 ข้อ)</span>
+        <span class="lang-th">บทที่ 11 เคมีไฟฟ้า (8 ข้อ)</span>
         <span class="lang-en">Ch.11 Electrochemistry (8)</span>
+      </button>
+      <button type="button" class="pill" data-quiz-filter="all">
+        <span class="lang-th">คลังข้อสอบทั้งหมด (16 ข้อ)</span>
+        <span class="lang-en">Full Question Bank (16)</span>
       </button>
     </div>
 
+    <!-- Live Score & Grading Banner -->
     <div class="score-banner">
-      <div>
-        <div style="font-size:0.9rem;color:var(--text-muted);" id="quizProgress">ทำไปแล้ว 0 จาก 16 ข้อ</div>
-        <div style="font-family:'Prompt',sans-serif;font-size:1.45rem;font-weight:700;">
-          <span class="lang-th">คะแนนของคุณ:</span>
-          <span class="lang-en">Your Score:</span>
-          <span id="quizScore" style="color:var(--primary-dark);">0 / 16</span>
+      <div style="flex:1 1 280px;">
+        <div style="font-size:0.9rem;color:var(--text-muted);" id="quizProgress">ทำไปแล้ว 0 จาก 10 ข้อ</div>
+        <div style="font-family:'Prompt',sans-serif;font-size:1.5rem;font-weight:700;display:flex;align-items:baseline;flex-wrap:wrap;gap:0.65rem;">
+          <span>
+            <span class="lang-th">คะแนนของคุณ:</span>
+            <span class="lang-en">Your Score:</span>
+            <span id="quizScore" style="color:var(--page-accent,var(--primary-dark));">0 / 10</span>
+          </span>
+          <span id="quizGradeBadge" style="font-size:0.92rem;font-weight:600;padding:0.18rem 0.65rem;border-radius:999px;background:var(--bg-elevated);border:1px solid var(--border);">0%</span>
+        </div>
+        <div class="cartoon-progress-wrap" style="margin-top:0.55rem;border-radius:999px;overflow:hidden;">
+          <div class="cartoon-progress-bar" id="quizProgressBar" style="width:0%;"></div>
         </div>
       </div>
       <div class="btn-group">
-        <a href="students.html" class="btn btn-primary">
-          <span class="lang-th">💾 บันทึกคะแนนลง Google Sheets</span>
-          <span class="lang-en">💾 Save Score to Google Sheets</span>
-        </a>
+        <button type="button" class="btn btn-primary" id="quizSubmitScoreBtn">
+          <span class="lang-th">💾 บันทึกคะแนนลงระบบ &amp; Google Sheets</span>
+          <span class="lang-en">💾 Submit Score to Google Sheets</span>
+        </button>
         <button type="button" class="btn btn-outline" id="quizResetBtn">
-          <span class="lang-th">เริ่มทำใหม่อีกครั้ง</span>
-          <span class="lang-en">Reset Quiz</span>
+          <span class="lang-th">เริ่มทำใหม่</span>
+          <span class="lang-en">Reset</span>
         </button>
       </div>
     </div>
+
+    <div id="quizSubmitStatus" class="result-panel" style="display:none;margin-bottom:1.5rem;"></div>
 
     <!-- Quiz Questions Injected by js/main.js -->
     <div id="quizContainer"></div>
@@ -96,14 +131,15 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — แบบทดสอบท้ายบท • ครูผู้สอน: <strong>ครูศินีนาถ จันดี</strong></span>
-        <span class="lang-en"><strong>Chemistry Volume 4</strong> — Chapter Review Quiz • Instructor: <strong>Kru Sineenat Chandee</strong></span>
+        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — แบบทดสอบเก็บคะแนน 10 ข้อ • ครูผู้สอน: <strong>ครูศินีนาถ จันดี</strong></span>
+        <span class="lang-en"><strong>Chemistry Volume 4</strong> — 10-Question Graded Quiz • Instructor: <strong>Kru Sineenat Chandee</strong></span>
       </div>
       <div>
         <a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a> &nbsp;•&nbsp;
         <a href="chapter10.html"><span class="lang-th">บทที่ 10</span><span class="lang-en">Ch.10</span></a> &nbsp;•&nbsp;
         <a href="chapter11.html"><span class="lang-th">บทที่ 11</span><span class="lang-en">Ch.11</span></a> &nbsp;•&nbsp;
-        <a href="tools.html"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Tools</span></a>
+        <a href="tools.html"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Tools</span></a> &nbsp;•&nbsp;
+        <a href="students.html"><span class="lang-th">บันทึกนักเรียน</span><span class="lang-en">Students</span></a>
       </div>
     </div>
   </footer>

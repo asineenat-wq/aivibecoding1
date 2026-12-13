@@ -843,12 +843,29 @@
     const container = document.getElementById('quizContainer');
     if (!container) return;
 
-    let currentFilter = 'all';
+    // Default to Graded 10-Question Test (5 from Ch.10 + 5 from Ch.11)
+    const EXAM10_INDICES = [0, 1, 2, 4, 6, 8, 9, 10, 11, 14];
+    let currentFilter = 'exam10';
     let userAnswers = {};
 
-    function updateBanner(items) {
-      const en = getLang() === 'en';
-      const total = items.length;
+    function getFilteredItems() {
+      if (currentFilter === 'exam10') {
+        return EXAM10_INDICES.map(function (idx) { return QUIZ_QUESTIONS[idx]; });
+      }
+      return QUIZ_QUESTIONS.filter(function (item) {
+        return currentFilter === 'all' || item.ch === currentFilter;
+      });
+    }
+
+    function getGradeInfo(score, total, en) {
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      if (pct >= 90) return { pct: pct, label: en ? '🌟 Excellent (' + pct + '%)' : '🌟 ดีเยี่ยม (' + pct + '%)' };
+      if (pct >= 70) return { pct: pct, label: en ? '✅ Good / Pass (' + pct + '%)' : '✅ ดี / ผ่านเกณฑ์ (' + pct + '%)' };
+      if (pct >= 50) return { pct: pct, label: en ? '📘 Fair (' + pct + '%)' : '📘 พอใช้ (' + pct + '%)' };
+      return { pct: pct, label: en ? '🔄 Needs Review (' + pct + '%)' : '🔄 ควรทบทวน (' + pct + '%)' };
+    }
+
+    function getStats(items) {
       let score = 0;
       let answered = 0;
       items.forEach(function (item) {
@@ -858,17 +875,33 @@
           if (userAnswers[key] === item.ans) score++;
         }
       });
+      return { score: score, answered: answered, total: items.length };
+    }
+
+    function updateBanner(items) {
+      const en = getLang() === 'en';
+      const st = getStats(items);
+      const grade = getGradeInfo(st.score, st.total, en);
 
       const scoreEl = document.getElementById('quizScore');
       const progEl = document.getElementById('quizProgress');
-      if (scoreEl) scoreEl.textContent = score + ' / ' + total;
-      if (answered > 0) {
-        localStorage.setItem('chem4-last-quiz', score + ' / ' + total);
+      const badgeEl = document.getElementById('quizGradeBadge');
+      const barEl = document.getElementById('quizProgressBar');
+
+      if (scoreEl) scoreEl.textContent = st.score + ' / ' + st.total;
+      if (st.answered > 0) {
+        localStorage.setItem('chem4-last-quiz', st.score + ' / ' + st.total + ' (' + grade.pct + '%)');
       }
       if (progEl) {
         progEl.textContent = en
-          ? 'Answered ' + answered + ' of ' + total + ' questions'
-          : 'ทำไปแล้ว ' + answered + ' จาก ' + total + ' ข้อ';
+          ? 'Answered ' + st.answered + ' of ' + st.total + ' questions'
+          : 'ทำไปแล้ว ' + st.answered + ' จาก ' + st.total + ' ข้อ';
+      }
+      if (badgeEl) {
+        badgeEl.textContent = st.answered > 0 ? grade.label : '0%';
+      }
+      if (barEl) {
+        barEl.style.width = (st.total ? Math.round((st.answered / st.total) * 100) : 0) + '%';
       }
     }
 
@@ -876,15 +909,12 @@
       const en = getLang() === 'en';
       const langKey = en ? 'en' : 'th';
       const prefixes = en ? ['A. ', 'B. ', 'C. ', 'D. '] : ['ก. ', 'ข. ', 'ค. ', 'ง. '];
-
-      const items = QUIZ_QUESTIONS.filter(function (item) {
-        return currentFilter === 'all' || item.ch === currentFilter;
-      });
+      const items = getFilteredItems();
 
       container.innerHTML = '';
       updateBanner(items);
 
-      items.forEach(function (item) {
+      items.forEach(function (item, displayIdx) {
         const key = item.q.th;
         const chosen = userAnswers[key];
 
@@ -900,7 +930,8 @@
 
         const qEl = document.createElement('div');
         qEl.className = 'quiz-q';
-        qEl.textContent = item.q[langKey];
+        const cleanQ = item.q[langKey].replace(/^\d+\.\s*/, '');
+        qEl.textContent = (displayIdx + 1) + '. ' + cleanQ;
         card.appendChild(qEl);
 
         const optsWrap = document.createElement('div');
@@ -937,6 +968,92 @@
       });
     }
 
+    // One-click submit quiz score to localStorage + Google Sheets ID
+    const submitScoreBtn = document.getElementById('quizSubmitScoreBtn');
+    const submitStatus = document.getElementById('quizSubmitStatus');
+    if (submitScoreBtn && submitStatus) {
+      submitScoreBtn.addEventListener('click', function () {
+        const en = getLang() === 'en';
+        const items = getFilteredItems();
+        const st = getStats(items);
+        const grade = getGradeInfo(st.score, st.total, en);
+
+        const stuNo = (document.getElementById('quizStuNo').value || '').trim();
+        const stuName = (document.getElementById('quizStuName').value || '').trim();
+        const stuClass = (document.getElementById('quizStuClass').value || '').trim();
+
+        submitStatus.style.display = 'block';
+        if (!stuName) {
+          submitStatus.innerHTML = en
+            ? '⚠️ Please enter your <strong>Full Name</strong> in the Student Info box above before submitting your score.'
+            : '⚠️ กรุณากรอก <strong>ชื่อ - นามสกุล</strong> ในช่องข้อมูลผู้ทำแบบทดสอบด้านบนก่อนกดบันทึกคะแนนครับ';
+          document.getElementById('quizStuName').focus();
+          return;
+        }
+
+        const modeLabel = currentFilter === 'exam10'
+          ? 'แบบทดสอบเก็บคะแนน 10 ข้อ'
+          : currentFilter === 'ch10'
+            ? 'แบบทดสอบบทที่ 10 (8 ข้อ)'
+            : currentFilter === 'ch11'
+              ? 'แบบทดสอบบทที่ 11 (8 ข้อ)'
+              : 'แบบทดสอบรวม (16 ข้อ)';
+
+        const record = {
+          timestamp: new Date().toLocaleString('th-TH', { hour12: false }),
+          studentId: stuNo || '-',
+          fullName: stuName,
+          classRoom: stuClass || '-',
+          topic: modeLabel,
+          score: st.score + '/' + st.total + ' (' + grade.pct + '%)',
+          note: grade.label,
+          synced: false
+        };
+
+        let rows = [];
+        try { rows = JSON.parse(localStorage.getItem('chem4-student-records') || '[]'); } catch (e) {}
+        rows.unshift(record);
+        localStorage.setItem('chem4-student-records', JSON.stringify(rows));
+
+        let gsCfg = {};
+        try { gsCfg = JSON.parse(localStorage.getItem('chem4-gs-config') || '{}'); } catch (e) {}
+
+        if (gsCfg.sheetId && gsCfg.webAppUrl) {
+          submitStatus.innerHTML = en ? '⏳ Submitting score to Google Sheets...' : '⏳ กำลังส่งคะแนนไปยัง Google Sheets...';
+          fetch(gsCfg.webAppUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              sheetId: gsCfg.sheetId,
+              sheetName: gsCfg.sheetName || 'Sheet1',
+              timestamp: record.timestamp,
+              studentId: record.studentId,
+              fullName: record.fullName,
+              classRoom: record.classRoom,
+              topic: record.topic,
+              score: record.score,
+              note: record.note
+            })
+          }).then(function () {
+            record.synced = true;
+            localStorage.setItem('chem4-student-records', JSON.stringify(rows));
+            submitStatus.innerHTML = en
+              ? '✅ Score <strong>' + record.score + '</strong> (' + grade.label + ') saved and sent to Google Sheets! <a href="students.html">View Student Table →</a>'
+              : '✅ บันทึกคะแนน <strong>' + record.score + '</strong> (' + grade.label + ') และส่งเข้า Google Sheets เรียบร้อยแล้ว! <a href="students.html">ดูตารางคะแนนนักเรียน →</a>';
+          }).catch(function () {
+            submitStatus.innerHTML = en
+              ? '⚠️ Score <strong>' + record.score + '</strong> saved locally. <a href="students.html">Check Google Sheets Settings →</a>'
+              : '⚠️ บันทึกคะแนน <strong>' + record.score + '</strong> ในเครื่องแล้ว (ยังไม่สามารถส่งเข้า Google Sheets) <a href="students.html">ตรวจสอบการตั้งค่า →</a>';
+          });
+        } else {
+          submitStatus.innerHTML = en
+            ? '✅ Score <strong>' + record.score + '</strong> (' + grade.label + ') saved to Student Records! <a href="students.html">Open Student Records / Google Sheets →</a>'
+            : '✅ บันทึกคะแนน <strong>' + record.score + '</strong> (' + grade.label + ') ลงระบบนักเรียนเรียบร้อยแล้ว! <a href="students.html">ดูตารางนักเรียน / ตั้งค่า Google Sheets →</a>';
+        }
+      });
+    }
+
     const filterBtns = document.querySelectorAll('[data-quiz-filter]');
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -951,6 +1068,7 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         userAnswers = {};
+        if (submitStatus) submitStatus.style.display = 'none';
         renderQuiz();
       });
     }
