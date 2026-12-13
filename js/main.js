@@ -1074,11 +1074,11 @@
     },
     {
       keywords: ['6e', 'bcg', 'แผนการสอน', 'แผนการจัดการเรียนรู้', 'engage', 'explore', 'explain', 'engineer', 'enrich', 'evaluate', 'bio', 'circular', 'green', 'rubric', 'lesson plan'],
-      th: '<strong>แผนการจัดการเรียนรู้ 6E + BCG Model:</strong><br>• ใช้ 6 ขั้นตอน: <em>Engage → Explore → Explain → Engineer → Enrich → Evaluate</em><br>• บูรณาการ <strong>B</strong>io (อินดิเคเตอร์/อิเล็กโทรไลต์ชีวภาพ), <strong>C</strong>ircular (บำบัดน้ำหมุนเวียน/รีไซเคิลแบตเตอรี่), <strong>G</strong>reen (ลดสารเคมีอันตราย/พลังงานสะอาด)<br>• มีครบ 2 แผน (บทที่ 10 และ 11) พร้อมเกณฑ์ K-P-A และปุ่มพิมพ์ PDF',
-      en: '<strong>6E + BCG Lesson Plans:</strong> Combines the 6E cycle (<em>Engage, Explore, Explain, Engineer, Enrich, Evaluate</em>) with Bio-Circular-Green principles across 2 full 3-hour plans for Ch.10 and Ch.11, including K-P-A rubrics and print/PDF support.',
+      th: '<strong>แผนการจัดการเรียนรู้ 6E + BCG Model (ครบ 8 แผนละเอียด • 21 ชม.):</strong><br>• <strong>บทที่ 10 (แผนที่ 1–4):</strong> 10.1–10.2 ทฤษฎีกรด-เบส, 10.3–10.4 การแตกตัวและเกลือ, 10.5–10.7 อินดิเคเตอร์ธรรมชาติและการไทเทรต, 10.8–10.9 บัฟเฟอร์ไฮโดรโปนิกส์<br>• <strong>บทที่ 11 (แผนที่ 5–8):</strong> 11.1–11.2 รีดอกซ์และสารต้านออกซิเดชัน, 11.3 แบตเตอรี่ชีวภาพ, 11.4 ชุบโลหะและกันสนิม, 11.5 แบตเตอรี่ EV และรีไซเคิล<br>• ทุกแผนมีผลการเรียนรู้ จุดประสงค์ K-P-A สื่ออุปกรณ์ ขั้นตอน 6E ครบ 6 ขั้น และปุ่มพิมพ์ PDF',
+      en: '<strong>8 Detailed 6E + BCG Lesson Plans (21 hours):</strong> 4 topic plans for Ch.10 (10.1–10.9) and 4 topic plans for Ch.11 (11.1–11.5), each with IPST standards, K-P-A objectives, BCG links, materials, all 6E steps, and print/PDF support.',
       link: 'lesson-plan.html',
-      linkTh: 'เปิดหน้าแผนการสอน 6E+BCG →',
-      linkEn: 'Open 6E+BCG Lesson Plans →'
+      linkTh: 'เปิดหน้าแผนการสอน 8 เรื่อง →',
+      linkEn: 'Open All 8 Lesson Plans →'
     },
     {
       keywords: ['สูตร', 'เครื่องมือ', 'เครื่องคำนวณ', 'formula', 'calculator', 'tool', 'cheat sheet'],
