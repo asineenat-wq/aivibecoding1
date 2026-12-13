@@ -9,6 +9,7 @@
 (function () {
   const LS_RECORDS = 'chem4-student-records';
   const LS_CONFIG = 'chem4-gs-config';
+  const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
 
   function getLang() {
     return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'th';
@@ -22,9 +23,14 @@
 
   function loadConfig() {
     try {
-      return JSON.parse(localStorage.getItem(LS_CONFIG) || '{}');
+      const parsed = JSON.parse(localStorage.getItem(LS_CONFIG) || '{}');
+      return {
+        sheetId: parsed.sheetId || '',
+        sheetName: parsed.sheetName || 'Sheet1',
+        webAppUrl: parsed.webAppUrl || DEFAULT_WEB_APP_URL
+      };
     } catch (e) {
-      return {};
+      return { sheetId: '', sheetName: 'Sheet1', webAppUrl: DEFAULT_WEB_APP_URL };
     }
   }
 
@@ -93,6 +99,10 @@
         gsStatusBox.innerHTML = en
           ? '✅ <strong>Connected:</strong> Sheet ID <code>' + escapeHtml(id) + '</code> + Apps Script Web App ready (auto-sync enabled).'
           : '✅ <strong>พร้อมเชื่อมต่อ:</strong> Sheet ID <code>' + escapeHtml(id) + '</code> + Apps Script Web App (บันทึกเข้าชีตอัตโนมัติ)';
+      } else if (url) {
+        gsStatusBox.innerHTML = en
+          ? '✅ <strong>Apps Script Connected:</strong> Student records and quiz scores will auto-submit to Google Sheets! (Optional: add Sheet ID to load rows back here.)'
+          : '✅ <strong>เชื่อมต่อ Apps Script แล้ว:</strong> ข้อมูลนักเรียนและคะแนนสอบจะส่งเข้า Google Sheets อัตโนมัติทันที! (หากต้องการดึงตารางกลับมาแสดง ให้กรอก Sheet ID เพิ่มได้ครับ)';
       } else if (id) {
         gsStatusBox.innerHTML = en
           ? 'ℹ️ <strong>Sheet ID saved:</strong> <code>' + escapeHtml(id) + '</code> — You can load rows from this Sheet ID. Add Apps Script URL to enable automatic writing.'
@@ -187,14 +197,14 @@
 
       formStatus.style.display = 'block';
 
-      if (currentCfg.sheetId && currentCfg.webAppUrl) {
+      if (currentCfg.webAppUrl) {
         formStatus.innerHTML = en ? '⏳ Sending record to Google Sheets...' : '⏳ กำลังส่งข้อมูลไปยัง Google Sheets...';
         fetch(currentCfg.webAppUrl, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            sheetId: currentCfg.sheetId,
+            sheetId: currentCfg.sheetId || '',
             sheetName: currentCfg.sheetName || 'Sheet1',
             timestamp: record.timestamp,
             studentId: record.studentId,
@@ -209,8 +219,8 @@
           saveRecords(rows);
           renderTable();
           formStatus.innerHTML = en
-            ? '✅ Saved locally and sent to Google Sheets (ID: <code>' + escapeHtml(currentCfg.sheetId) + '</code>)!'
-            : '✅ บันทึกข้อมูลและส่งเข้า Google Sheets (ID: <code>' + escapeHtml(currentCfg.sheetId) + '</code>) เรียบร้อยแล้ว!';
+            ? '✅ Saved locally and sent to Google Sheets successfully!'
+            : '✅ บันทึกข้อมูลและส่งเข้า Google Sheets เรียบร้อยแล้ว!';
         }).catch(function () {
           formStatus.innerHTML = en
             ? '⚠️ Saved locally, but could not reach Apps Script URL. Check internet or URL settings.'

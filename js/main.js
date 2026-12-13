@@ -1015,17 +1015,19 @@
         rows.unshift(record);
         localStorage.setItem('chem4-student-records', JSON.stringify(rows));
 
+        const DEFAULT_GS_WEBAPP = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
         let gsCfg = {};
         try { gsCfg = JSON.parse(localStorage.getItem('chem4-gs-config') || '{}'); } catch (e) {}
+        const targetWebAppUrl = gsCfg.webAppUrl || DEFAULT_GS_WEBAPP;
 
-        if (gsCfg.sheetId && gsCfg.webAppUrl) {
+        if (targetWebAppUrl) {
           submitStatus.innerHTML = en ? '⏳ Submitting score to Google Sheets...' : '⏳ กำลังส่งคะแนนไปยัง Google Sheets...';
-          fetch(gsCfg.webAppUrl, {
+          fetch(targetWebAppUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
-              sheetId: gsCfg.sheetId,
+              sheetId: gsCfg.sheetId || '',
               sheetName: gsCfg.sheetName || 'Sheet1',
               timestamp: record.timestamp,
               studentId: record.studentId,
