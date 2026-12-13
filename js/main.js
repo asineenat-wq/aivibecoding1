@@ -112,6 +112,7 @@
 
     // Initialize interactive modules
     initCustomizer();
+    initQrModal();
     initPlanFilter();
     initPhScale();
     initPhCalculator();
@@ -186,6 +187,7 @@
           '<div class="toolbar-group">' +
             '<span class="toolbar-label">' + (en ? '🎨 Template:' : '🎨 รูปแบบเว็บ:') + '</span>' +
             tplButtons +
+            '<button type="button" class="tb-btn" id="openQrModalBtn" title="' + (en ? 'Show Website QR Code' : 'แสดง QR Code เข้าสู่เว็บไซต์') + '">📱 QR Code</button>' +
           '</div>' +
         '</div>';
 
@@ -203,10 +205,101 @@
           applyTemplate(btn.getAttribute('data-tpl'));
         });
       });
+      const qrBtn = bar.querySelector('#openQrModalBtn');
+      if (qrBtn) {
+        qrBtn.addEventListener('click', function () {
+          const backdrop = document.getElementById('qrModalBackdrop');
+          if (backdrop) backdrop.classList.add('open');
+        });
+      }
     }
 
     langListeners.push(renderToolbar);
     renderToolbar();
+  }
+
+  // =========================================================================
+  // Global Website QR Code Modal & Copy Link Handler
+  // =========================================================================
+  const SITE_URL = 'https://asineenat-wq.github.io/aivibecoding1/';
+
+  function copySiteUrl(btn) {
+    const en = getLang() === 'en';
+    const doneText = en ? '✓ Link Copied!' : '✓ คัดลอกลิงก์แล้ว!';
+    const prevHtml = btn.innerHTML;
+
+    function showFeedback() {
+      btn.textContent = doneText;
+      setTimeout(function () {
+        btn.innerHTML = prevHtml;
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SITE_URL).then(showFeedback).catch(showFeedback);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = SITE_URL;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showFeedback();
+    }
+  }
+
+  function initQrModal() {
+    // Bind any inline copy buttons (e.g. index.html)
+    document.querySelectorAll('[data-copy-site-url]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copySiteUrl(btn);
+      });
+    });
+
+    // Create global QR modal for classroom scanning from any page
+    const backdrop = document.createElement('div');
+    backdrop.id = 'qrModalBackdrop';
+    backdrop.className = 'qr-modal-backdrop no-print';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    document.body.appendChild(backdrop);
+
+    function renderModal() {
+      const en = getLang() === 'en';
+      backdrop.innerHTML =
+        '<div class="qr-modal">' +
+          '<button type="button" class="qr-modal-close" id="qrModalClose" aria-label="Close">✕</button>' +
+          '<h3 style="margin-bottom:0.25rem;">' + (en ? 'Scan to Open Website' : 'สแกน QR Code เข้าสู่เว็บไซต์') + '</h3>' +
+          '<p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.25rem;">' +
+            (en ? 'Chemistry Vol. 4 (IPST Grade 11)' : 'สื่อการเรียนรู้รายวิชา เคมี เล่ม 4 (ม.5 สสวท.)') +
+          '</p>' +
+          '<div class="qr-frame">' +
+            '<img src="images/qr-website.png" alt="QR Code for ' + SITE_URL + '">' +
+          '</div>' +
+          '<div class="qr-url-box" style="margin:0 0 0.9rem;font-size:0.8rem;">' + SITE_URL + '</div>' +
+          '<div class="btn-group" style="justify-content:center;">' +
+            '<button type="button" class="btn btn-primary" id="modalCopyUrlBtn">' + (en ? '📋 Copy Link' : '📋 คัดลอกลิงก์') + '</button>' +
+            '<a class="btn btn-outline" href="images/qr-website.png" download="chemistry-vol4-qr.png">' + (en ? '⬇️ Download' : '⬇️ ดาวน์โหลด') + '</a>' +
+          '</div>' +
+        '</div>';
+
+      backdrop.querySelector('#qrModalClose').addEventListener('click', function () {
+        backdrop.classList.remove('open');
+      });
+      backdrop.querySelector('#modalCopyUrlBtn').addEventListener('click', function () {
+        copySiteUrl(this);
+      });
+    }
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') backdrop.classList.remove('open');
+    });
+
+    langListeners.push(renderModal);
+    renderModal();
   }
 
   // =========================================================================
