@@ -118,6 +118,7 @@
     initEcellCalculator();
     initFormulaFilter();
     initQuiz();
+    initOfflineChatbot();
   });
 
   // =========================================================================
@@ -860,5 +861,330 @@
 
     langListeners.push(renderQuiz);
     renderQuiz();
+  }
+
+  // =========================================================================
+  // Offline Q&A Chatbot (Strictly Website Content Only • All Pages)
+  // =========================================================================
+  const BOT_KB = [
+    {
+      keywords: ['เว็บ', 'รายวิชา', 'เคมี เล่ม 4', 'มีอะไรบ้าง', 'เนื้อหา', 'ภาพรวม', 'สารบัญ', 'overview', 'about', 'website', 'chemistry 4', 'menu', 'สวัสดี', 'hello', 'hi', 'ช่วย'],
+      th: 'เว็บไซต์นี้เป็นสื่อการเรียนรู้รายวิชา <strong>เคมี เล่ม 4 (ม.5 สสวท.)</strong> ประกอบด้วย 6 หน้าหลัก:<br>• <strong>บทที่ 10 กรด-เบส</strong> (10.1–10.9 + กิจกรรม สสวท. 10.1–10.5 + วิดีโอ)<br>• <strong>บทที่ 11 เคมีไฟฟ้า</strong> (11.1–11.5 + กิจกรรม สสวท. 11.1–11.5 + วิดีโอ)<br>• <strong>แผนการสอน 6E + BCG Model</strong><br>• <strong>เครื่องมือคำนวณ &amp; รวมสูตร</strong> และ <strong>แบบทดสอบ 16 ข้อ</strong>',
+      en: 'This website is a <strong>Chemistry Vol. 4 (Grade 11 IPST)</strong> learning hub featuring:<br>• <strong>Ch.10 Acids &amp; Bases</strong> (10.1–10.9 + IPST labs + videos)<br>• <strong>Ch.11 Electrochemistry</strong> (11.1–11.5 + IPST labs + videos)<br>• <strong>6E + BCG Lesson Plans</strong><br>• <strong>Calculators &amp; Formula Sheet</strong> and a <strong>16-question Quiz</strong>.',
+      link: 'index.html',
+      linkTh: 'ไปที่หน้าหลัก →',
+      linkEn: 'Go to Home →'
+    },
+    {
+      keywords: ['ทฤษฎีกรด', 'อาร์เรเนียส', 'เบรินสเตด', 'ลาวรี', 'ลิวอิส', '10.1', 'arrhenius', 'bronsted', 'brønsted', 'lewis', 'acid-base theor'],
+      th: '<strong>10.1 ทฤษฎีกรด-เบส</strong> ในบทที่ 10 มี 3 ทฤษฎี:<br>1) <strong>อาร์เรเนียส:</strong> กรดแตกตัวให้ H<sup>+</sup>, เบสให้ OH<sup>-</sup> (ในน้ำเท่านั้น)<br>2) <strong>เบรินสเตด-ลาวรี:</strong> กรดคือผู้ให้โปรตอน (H<sup>+</sup>), เบสคือผู้รับโปรตอน<br>3) <strong>ลิวอิส:</strong> กรดรับคู่อิเล็กตรอน, เบสให้คู่อิเล็กตรอน (ครอบคลุมกว้างที่สุด)',
+      en: '<strong>10.1 Acid-Base Theories:</strong><br>1) <strong>Arrhenius:</strong> Acids yield H<sup>+</sup>, bases yield OH<sup>-</sup> in water.<br>2) <strong>Brønsted-Lowry:</strong> Acids donate H<sup>+</sup>; bases accept H<sup>+</sup>.<br>3) <strong>Lewis:</strong> Acids accept electron pairs; bases donate electron pairs.',
+      link: 'chapter10.html#s10-1',
+      linkTh: 'อ่านหัวข้อ 10.1 →',
+      linkEn: 'Read Section 10.1 →'
+    },
+    {
+      keywords: ['คู่กรด', 'คู่เบส', 'แอมโฟเทอริก', '10.2', 'conjugate', 'amphoteric'],
+      th: '<strong>10.2 คู่กรด-เบส:</strong> เมื่อกรดให้ H<sup>+</sup> จะกลายเป็น<em>คู่เบส</em> และเมื่อเบสรับ H<sup>+</sup> จะกลายเป็น<em>คู่กรด</em> โดยมีโปรตอนต่างกัน 1 H<sup>+</sup> เสมอ (เช่น CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>-</sup>) ส่วนสารที่เป็นได้ทั้งกรดและเบสเรียกว่า<strong>สารแอมโฟเทอริก</strong> เช่น H<sub>2</sub>O, HCO<sub>3</sub><sup>-</sup>, H<sub>2</sub>PO<sub>4</sub><sup>-</sup>',
+      en: '<strong>10.2 Conjugate Acid-Base Pairs:</strong> Differ by exactly one H<sup>+</sup> (e.g., CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>-</sup>). Species that act as both acid and base (H<sub>2</sub>O, HCO<sub>3</sub><sup>-</sup>, H<sub>2</sub>PO<sub>4</sub><sup>-</sup>) are <strong>amphoteric</strong>.',
+      link: 'chapter10.html#s10-2',
+      linkTh: 'อ่านหัวข้อ 10.2 →',
+      linkEn: 'Read Section 10.2 →'
+    },
+    {
+      keywords: ['การแตกตัว', 'กรดแก่', 'กรดอ่อน', 'เบสแก่', 'เบสอ่อน', 'ka', 'kb', 'kw', 'ร้อยละการแตกตัว', '10.3', 'ionization', 'weak acid', 'strong acid'],
+      th: '<strong>10.3 การแตกตัวของกรด เบส และน้ำ:</strong><br>• กรดแก่/เบสแก่แตกตัว 100% ส่วนกรดอ่อน/เบสอ่อนแตกตัวบางส่วน<br>• K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>-</sup>] = 1.0 × 10<sup>-14</sup> (ที่ 25 °C) และ K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub><br>• สูตรประมาณกรดอ่อน: [H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> · C<sub>a</sub>) และเมื่อเจือจางลง ร้อยละการแตกตัวจะเพิ่มขึ้น (กิจกรรม สสวท. 10.1)',
+      en: '<strong>10.3 Ionization:</strong> Strong acids/bases ionize 100%; weak ones reach equilibrium.<br>• K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>-</sup>] = 1.0 × 10<sup>-14</sup> (25 °C) and K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>.<br>• Weak acid approx: [H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> · C<sub>a</sub>); dilution increases % ionization (IPST Activity 10.1).',
+      link: 'chapter10.html#s10-3',
+      linkTh: 'อ่านหัวข้อ 10.3 →',
+      linkEn: 'Read Section 10.3 →'
+    },
+    {
+      keywords: ['เกลือ', 'ไฮโดรลิซิส', '10.4', 'nh4cl', 'nacl', 'ch3coona', 'salt', 'hydrolysis'],
+      th: '<strong>10.4 สมบัติกรด-เบสของเกลือ (ไฮโดรลิซิส):</strong><br>• กรดแก่ + เบสแก่ (NaCl, KNO<sub>3</sub>) → เป็นกลาง (pH = 7)<br>• กรดแก่ + เบสอ่อน (NH<sub>4</sub>Cl) → เป็นกรด (pH &lt; 7)<br>• กรดอ่อน + เบสแก่ (CH<sub>3</sub>COONa, NaF) → เป็นเบส (pH &gt; 7)<br>• กรดอ่อน + เบสอ่อน → เทียบค่า K<sub>a</sub> กับ K<sub>b</sub>',
+      en: '<strong>10.4 Salt Hydrolysis:</strong><br>• Strong acid + Strong base (NaCl) → Neutral (pH = 7)<br>• Strong acid + Weak base (NH<sub>4</sub>Cl) → Acidic (pH &lt; 7)<br>• Weak acid + Strong base (CH<sub>3</sub>COONa) → Basic (pH &gt; 7)<br>• Weak + Weak → Compare K<sub>a</sub> vs K<sub>b</sub>.',
+      link: 'chapter10.html#s10-4',
+      linkTh: 'อ่านหัวข้อ 10.4 →',
+      linkEn: 'Read Section 10.4 →'
+    },
+    {
+      keywords: ['ph', 'poh', 'อินดิเคเตอร์', 'สเกล', 'ฟีนอล์ฟทาลีน', '10.5', 'indicator', 'scale', 'คำนวณ ph'],
+      th: '<strong>10.5 ค่า pH และอินดิเคเตอร์:</strong><br>• pH = -log[H<sub>3</sub>O<sup>+</sup>], pOH = -log[OH<sup>-</sup>], และ <strong>pH + pOH = 14</strong> (ที่ 25 °C)<br>• อินดิเคเตอร์สำคัญ: เมทิลออเรนจ์ (3.1–4.4), บรอมอไทมอลบลู (6.0–7.6), ฟีนอล์ฟทาลีน (8.3–10.0)<br>สามารถทดลองเลื่อนสเกล pH และคำนวณอัตโนมัติได้ในหน้าเครื่องมือ!',
+      en: '<strong>10.5 pH &amp; Indicators:</strong><br>• pH = -log[H<sub>3</sub>O<sup>+</sup>], pOH = -log[OH<sup>-</sup>], and <strong>pH + pOH = 14</strong> (25 °C).<br>• Try the interactive pH scale and strong acid/base calculator on the Tools page!',
+      link: 'tools.html#ph-scale',
+      linkTh: 'เปิดสเกล pH & เครื่องคำนวณ →',
+      linkEn: 'Open pH Scale & Calculator →'
+    },
+    {
+      keywords: ['สะเทิน', 'ปฏิกิริยาระหว่างกรด', '10.6', 'neutralization'],
+      th: '<strong>10.6 ปฏิกิริยาสะเทิน (Neutralization):</strong> ปฏิกิริยาระหว่างกรดกับเบสโดยทั่วไปจะได้เกลือและน้ำ เช่น HCl + NaOH → NaCl + H<sub>2</sub>O โดยมีสมการไอออนิกสุทธิคือ H<sub>3</sub>O<sup>+</sup>(aq) + OH<sup>-</sup>(aq) → 2H<sub>2</sub>O(l)',
+      en: '<strong>10.6 Neutralization:</strong> Acid + Base → Salt + Water (e.g., HCl + NaOH → NaCl + H<sub>2</sub>O). Net ionic equation: H<sub>3</sub>O<sup>+</sup>(aq) + OH<sup>-</sup>(aq) → 2H<sub>2</sub>O(l).',
+      link: 'chapter10.html#s10-6',
+      linkTh: 'อ่านหัวข้อ 10.6 →',
+      linkEn: 'Read Section 10.6 →'
+    },
+    {
+      keywords: ['ไทเทรต', 'จุดสมมูล', 'จุดยุติ', '10.7', 'titration', 'equivalence', 'endpoint'],
+      th: '<strong>10.7 การไทเทรตกรด-เบส:</strong><br>• <strong>จุดสมมูล:</strong> โมล H<sub>3</sub>O<sup>+</sup> พอดีกับ OH<sup>-</sup> ใช้สูตร <strong>aC<sub>a</sub>V<sub>a</sub> = bC<sub>b</sub>V<sub>b</sub></strong><br>• <strong>จุดยุติ:</strong> จุดที่อินดิเคเตอร์เปลี่ยนสี (ควรเลือกช่วง pH ครอบคลุมจุดสมมูล)<br>• กรดอ่อน + เบสแก่ มีจุดสมมูลที่ pH &gt; 7 จึงนิยมใช้ฟีนอล์ฟทาลีน',
+      en: '<strong>10.7 Acid-Base Titration:</strong><br>• <strong>Equivalence point:</strong> Stoichiometric match using <strong>aC<sub>a</sub>V<sub>a</sub> = bC<sub>b</sub>V<sub>b</sub></strong>.<br>• <strong>End point:</strong> Indicator color change; weak acid + strong base has equivalence pH &gt; 7 (use phenolphthalein).',
+      link: 'chapter10.html#s10-7',
+      linkTh: 'ดูกราฟไทเทรต & หัวข้อ 10.7 →',
+      linkEn: 'View Titration Curve (10.7) →'
+    },
+    {
+      keywords: ['บัฟเฟอร์', 'เฮนเดอร์สัน', '10.8', '10.9', 'เลือด', 'ดินเปรี้ยว', 'ยาลดกรด', 'buffer', 'henderson'],
+      th: '<strong>10.8 – 10.9 สารละลายบัฟเฟอร์และการประยุกต์ใช้:</strong><br>• บัฟเฟอร์ควบคุมค่า pH ให้เปลี่ยนน้อยมาก ประกอบด้วยกรดอ่อน+เกลือ (CH<sub>3</sub>COOH/CH<sub>3</sub>COONa) หรือเบสอ่อน+เกลือ (NH<sub>3</sub>/NH<sub>4</sub>Cl)<br>• สูตร: <strong>pH = pK<sub>a</sub> + log([A<sup>-</sup>]/[HA])</strong><br>• การประยุกต์: บัฟเฟอร์เลือด (pH 7.35–7.45), ปูนขาวแก้ดินเปรี้ยว, ยาลดกรด',
+      en: '<strong>10.8 – 10.9 Buffers &amp; Applications:</strong><br>• Buffers resist pH changes (weak acid + conjugate base salt, or weak base + conjugate acid salt).<br>• <strong>pH = pK<sub>a</sub> + log([A<sup>-</sup>]/[HA])</strong>.<br>• Applications: blood pH (7.35–7.45), liming acidic soil, antacids.',
+      link: 'chapter10.html#s10-8',
+      linkTh: 'อ่านหัวข้อ 10.8 – 10.9 →',
+      linkEn: 'Read Sections 10.8 – 10.9 →'
+    },
+    {
+      keywords: ['เลขออกซิเดชัน', 'รีดอกซ์', 'ออกซิเดชัน', 'รีดักชัน', 'ตัวรีดิวซ์', 'ตัวออกซิไดส์', '11.1', 'oxidation', 'reduction', 'redox', 'oil rig'],
+      th: '<strong>11.1 เลขออกซิเดชันและปฏิกิริยารีดอกซ์:</strong><br>• <strong>ออกซิเดชัน:</strong> จ่าย e<sup>-</sup>, เลขออกซิเดชัน<em>เพิ่ม</em> → เป็น<strong>ตัวรีดิวซ์</strong><br>• <strong>รีดักชัน:</strong> รับ e<sup>-</sup>, เลขออกซิเดชัน<em>ลด</em> → เป็น<strong>ตัวออกซิไดส์</strong><br>• หลักจำเร็ว: “จ่าย-เพิ่ม-รีดิวซ์ / รับ-ลด-ออกซิไดส์” (ธาตุอิสระ = 0, หมู่ 1A = +1, หมู่ 2A = +2, F = -1)',
+      en: '<strong>11.1 Oxidation Numbers &amp; Redox:</strong><br>• <strong>Oxidation:</strong> Loss of e<sup>-</sup>, oxidation number increases (Reducing Agent).<br>• <strong>Reduction:</strong> Gain of e<sup>-</sup>, oxidation number decreases (Oxidizing Agent).<br>• Tip: <strong>OIL RIG</strong> (Oxidation Is Loss, Reduction Is Gain).',
+      link: 'chapter11.html#s11-1',
+      linkTh: 'อ่านหัวข้อ 11.1 →',
+      linkEn: 'Read Section 11.1 →'
+    },
+    {
+      keywords: ['ดุลสมการ', 'ครึ่งปฏิกิริยา', '11.2', 'balancing', 'half-reaction'],
+      th: '<strong>11.2 การดุลสมการรีดอกซ์:</strong> ต้องดุลทั้งจำนวนอะตอมและประจุไฟฟ้าให้เท่ากัน ทำได้ 2 วิธี:<br>1) <strong>วิธีเลขออกซิเดชัน:</strong> คูณไขว้เลขออกซิเดชันที่เพิ่มและลดให้เท่ากัน แล้วดุล O ด้วย H<sub>2</sub>O และ H ด้วย H<sup>+</sup>/OH<sup>-</sup><br>2) <strong>วิธีครึ่งปฏิกิริยา:</strong> แยกครึ่งออกซิเดชัน-รีดักชัน ดุลอะตอมและ e<sup>-</sup> ในแต่ละครึ่งแล้วรวมกัน',
+      en: '<strong>11.2 Balancing Redox Equations:</strong> Conserves both atoms and charge using either the <strong>Oxidation Number Method</strong> or the <strong>Half-Reaction Method</strong> (balancing with H<sub>2</sub>O, H<sup>+</sup>/OH<sup>-</sup>, and e<sup>-</sup>).',
+      link: 'chapter11.html#s11-2',
+      linkTh: 'อ่านหัวข้อ 11.2 →',
+      linkEn: 'Read Section 11.2 →'
+    },
+    {
+      keywords: ['กัลวานิก', 'อิเล็กโทรลิติก', 'เซลล์เคมีไฟฟ้า', 'สะพานเกลือ', 'แอโนด', 'แคโทด', 'e°', 'ecell', 'ศักย์ไฟฟ้า', '11.3', 'galvanic', 'electrolytic', 'salt bridge', 'anode', 'cathode'],
+      th: '<strong>11.3 เซลล์เคมีไฟฟ้าและค่า E°:</strong><br>• <strong>เซลล์กัลวานิก:</strong> เคมี → ไฟฟ้า (เกิดเอง, E°<sub>cell</sub> &gt; 0), แอโนด(−), แคโทด(+)<br>• <strong>เซลล์อิเล็กโทรลิติก:</strong> ไฟฟ้า → เคมี (ต้องใช้แหล่งจ่ายไฟ), แอโนด(+), แคโทด(−)<br>• <strong>สูตร:</strong> E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> และ e<sup>-</sup> ไหลจากแอโนด → แคโทดเสมอ<br>• สะพานเกลือช่วยรักษาดุลประจุและทำให้วงจรครบสมบูรณ์',
+      en: '<strong>11.3 Electrochemical Cells &amp; E°:</strong><br>• <strong>Galvanic:</strong> Chemical → Electrical (spontaneous, E°<sub>cell</sub> &gt; 0); Anode(−), Cathode(+).<br>• <strong>Electrolytic:</strong> Electrical → Chemical; Anode(+), Cathode(−).<br>• <strong>Formula:</strong> E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>; electrons always flow Anode → Cathode.',
+      link: 'tools.html#ecell-calc',
+      linkTh: 'เปิดเครื่องคำนวณ E°cell →',
+      linkEn: 'Open E°cell Calculator →'
+    },
+    {
+      keywords: ['แบตเตอรี่', 'ชุบโลหะ', 'ผุกร่อน', 'สนิม', 'เซลล์เชื้อเพลิง', 'โซลิดสเตต', '11.4', '11.5', 'battery', 'electroplating', 'corrosion', 'fuel cell', 'solid-state'],
+      th: '<strong>11.4 – 11.5 ประโยชน์และเทคโนโลยีเคมีไฟฟ้า:</strong><br>• <strong>แบตเตอรี่:</strong> ปฐมภูมิ (ใช้แล้วทิ้ง) และทุติยภูมิ (ชาร์จได้ เช่น ลิเทียมไอออน)<br>• <strong>การชุบโลหะ:</strong> ต่อชิ้นงานที่<em>แคโทด (−)</em> และโลหะที่ใช้ชุบที่<em>แอโนด (+)</em><br>• <strong>ป้องกันสนิม:</strong> วิธีแคโทดิกใช้โลหะ E° ต่ำกว่า (Mg, Zn) เป็นแอโนดเสียสละ<br>• <strong>เทคโนโลยีใหม่:</strong> เซลล์เชื้อเพลิง H<sub>2</sub>, แบตเตอรี่โซลิดสเตต, อิเล็กโทรไดอะลิซิส',
+      en: '<strong>11.4 – 11.5 Applications &amp; Tech:</strong><br>• Primary &amp; rechargeable (Li-ion) batteries, H<sub>2</sub> fuel cells.<br>• <strong>Electroplating:</strong> Object at cathode (−), plating metal at anode (+).<br>• <strong>Cathodic protection:</strong> Sacrificial Mg/Zn anodes prevent iron rusting.',
+      link: 'chapter11.html#s11-4',
+      linkTh: 'อ่านหัวข้อ 11.4 – 11.5 →',
+      linkEn: 'Read Sections 11.4 – 11.5 →'
+    },
+    {
+      keywords: ['ทดลอง', 'กิจกรรม', 'สสวท', 'lab', 'experiment', 'activity', '10.1', '10.2', '10.3', '10.4', '10.5', '11.1', '11.2', '11.3', '11.4', '11.5'],
+      th: 'เว็บไซต์นี้มี<strong>กิจกรรมการทดลองตามแนว สสวท. ครบทั้ง 10 กิจกรรม</strong> (พับ/กางอ่านได้ในหน้าบทเรียน):<br>• <strong>บทที่ 10:</strong> 10.1 ร้อยละการแตกตัว, 10.2 สมบัติเกลือ, 10.3–10.4 การไทเทรต, 10.5 บัฟเฟอร์<br>• <strong>บทที่ 11:</strong> 11.1–11.2 รีดอกซ์โลหะ, 11.3 วัดศักย์เซลล์กัลวานิก, 11.4 ชุบเหล็กด้วยสังกะสี, 11.5 แยก KI ด้วยไฟฟ้า',
+      en: 'This site includes all <strong>10 official IPST lab activities</strong> inside collapsible cards:<br>• <strong>Ch.10:</strong> 10.1 % Ionization, 10.2 Salt Hydrolysis, 10.3–10.4 Titration, 10.5 Buffers.<br>• <strong>Ch.11:</strong> 11.1–11.2 Metal Redox, 11.3 Galvanic Voltage, 11.4 Zn Electroplating, 11.5 KI Electrolysis.',
+      link: 'chapter10.html#s10-3',
+      linkTh: 'ดูกิจกรรมทดลองบทที่ 10 →',
+      linkEn: 'View Ch.10 Lab Activities →'
+    },
+    {
+      keywords: ['6e', 'bcg', 'แผนการสอน', 'แผนการจัดการเรียนรู้', 'engage', 'explore', 'explain', 'engineer', 'enrich', 'evaluate', 'bio', 'circular', 'green', 'rubric', 'lesson plan'],
+      th: '<strong>แผนการจัดการเรียนรู้ 6E + BCG Model:</strong><br>• ใช้ 6 ขั้นตอน: <em>Engage → Explore → Explain → Engineer → Enrich → Evaluate</em><br>• บูรณาการ <strong>B</strong>io (อินดิเคเตอร์/อิเล็กโทรไลต์ชีวภาพ), <strong>C</strong>ircular (บำบัดน้ำหมุนเวียน/รีไซเคิลแบตเตอรี่), <strong>G</strong>reen (ลดสารเคมีอันตราย/พลังงานสะอาด)<br>• มีครบ 2 แผน (บทที่ 10 และ 11) พร้อมเกณฑ์ K-P-A และปุ่มพิมพ์ PDF',
+      en: '<strong>6E + BCG Lesson Plans:</strong> Combines the 6E cycle (<em>Engage, Explore, Explain, Engineer, Enrich, Evaluate</em>) with Bio-Circular-Green principles across 2 full 3-hour plans for Ch.10 and Ch.11, including K-P-A rubrics and print/PDF support.',
+      link: 'lesson-plan.html',
+      linkTh: 'เปิดหน้าแผนการสอน 6E+BCG →',
+      linkEn: 'Open 6E+BCG Lesson Plans →'
+    },
+    {
+      keywords: ['สูตร', 'เครื่องมือ', 'เครื่องคำนวณ', 'formula', 'calculator', 'tool', 'cheat sheet'],
+      th: 'หน้า<strong>เครื่องมือ &amp; สูตร</strong> มี 4 ฟังก์ชันหลัก:<br>1) แถบสเกล pH โต้ตอบ (0–14)<br>2) เครื่องคำนวณ pH/pOH กรดแก่-เบสแก่<br>3) เครื่องคำนวณ E°<sub>cell</sub> พร้อมระบุแอโนด-แคโทดและแผนภาพเซลล์<br>4) การ์ดรวมสูตรสำคัญกรองตามบทได้',
+      en: 'The <strong>Tools &amp; Formulas</strong> page includes: (1) Interactive pH Scale 0–14, (2) Strong Acid/Base pH Calculator, (3) Galvanic E°<sub>cell</sub> Calculator, and (4) Filterable Formula Cheat Sheet.',
+      link: 'tools.html',
+      linkTh: 'เปิดหน้าเครื่องมือ & สูตร →',
+      linkEn: 'Open Tools & Formulas →'
+    },
+    {
+      keywords: ['แบบทดสอบ', 'ข้อสอบ', 'คำถาม', 'คะแนน', 'quiz', 'test', 'exam'],
+      th: 'หน้า<strong>แบบทดสอบท้ายบท</strong> มีข้อสอบปรนัยทั้งหมด <strong>16 ข้อ</strong> (บทที่ 10 จำนวน 8 ข้อ + บทที่ 11 จำนวน 8 ข้อ) สามารถเลือกกรองเฉพาะบท ตรวจคะแนนทันทีพร้อมเฉลยละเอียด และสลับภาษาไทย/อังกฤษได้ระหว่างทำข้อสอบ',
+      en: 'The <strong>Review Quiz</strong> has <strong>16 multiple-choice questions</strong> (8 for Ch.10 + 8 for Ch.11) with chapter filters, instant scoring, and detailed explanations in both Thai and English.',
+      link: 'quiz.html',
+      linkTh: 'ไปทำแบบทดสอบ →',
+      linkEn: 'Start Review Quiz →'
+    },
+    {
+      keywords: ['วิดีโอ', 'คลิป', 'youtube', 'project 14', 'proj14', 'video'],
+      th: 'เว็บไซต์มี<strong>วิดีโอการสอนจาก Project 14 (สสวท.)</strong> ทั้งหมด 6 คลิป:<br>• <strong>บทที่ 10:</strong> คู่กรด-เบส, pH สารละลายกรด-เบส, การไทเทรตกรด-เบส<br>• <strong>บทที่ 11:</strong> เลขออกซิเดชัน, การดุลสมการรีดอกซ์, องค์ประกอบเซลล์เคมีไฟฟ้า',
+      en: 'The site embeds <strong>6 official IPST Project 14 YouTube videos</strong>: 3 for Chapter 10 (Conjugate Pairs, pH, Titration) and 3 for Chapter 11 (Oxidation Numbers, Redox Balancing, Cell Components).',
+      link: 'chapter10.html#s10-videos',
+      linkTh: 'ดูวิดีโอบทที่ 10 →',
+      linkEn: 'Watch Ch.10 Videos →'
+    },
+    {
+      keywords: ['ธีม', 'โหมด', 'กลางวัน', 'กลางคืน', 'ภาษา', 'ตัวอักษร', 'template', 'dark', 'light', 'font', 'theme', 'language'],
+      th: 'คุณสามารถปรับแต่งเว็บไซต์ได้จากแถบด้านบนทุกหน้า:<br>• <strong>ภาษา:</strong> ปุ่ม <code>🌐 EN / ไทย</code><br>• <strong>โหมดสี:</strong> ปุ่ม <code>🌙 กลางคืน / ☀️ กลางวัน</code><br>• <strong>ขนาดตัวอักษร:</strong> ปุ่ม <code>A− / A+ / ปกติ</code> (80%–140%)<br>• <strong>รูปแบบเว็บ:</strong> เลือกได้ 5 Templates (ห้องแล็บ, วิชาการ, นีออน, มินิมอล, ธรรมชาติ BCG)',
+      en: 'Customize the site anytime from the top bar:<br>• <strong>Language:</strong> <code>🌐 EN / ไทย</code><br>• <strong>Theme:</strong> <code>🌙 Night / ☀️ Day</code><br>• <strong>Font Size:</strong> <code>A− / A+ / Reset</code> (80%–140%)<br>• <strong>Templates:</strong> 5 themes (Modern Lab, Academic, Neon, Minimal, Pastel BCG).',
+      link: 'index.html',
+      linkTh: 'กลับหน้าหลัก →',
+      linkEn: 'Back to Home →'
+    }
+  ];
+
+  const BOT_CHIPS = [
+    { th: 'ทฤษฎีกรด-เบส', en: 'Acid-Base Theories' },
+    { th: 'สูตรคำนวณ pH', en: 'pH Formulas' },
+    { th: 'เซลล์กัลวานิก vs อิเล็กโทรลิติก', en: 'Galvanic vs Electrolytic' },
+    { th: 'แผนการสอน 6E + BCG', en: '6E + BCG Plan' },
+    { th: 'กิจกรรมทดลอง สสวท.', en: 'IPST Labs' }
+  ];
+
+  function searchBotAnswer(query) {
+    const q = (query || '').toLowerCase().trim();
+    if (!q) return null;
+
+    let bestItem = null;
+    let bestScore = 0;
+
+    BOT_KB.forEach(function (item) {
+      let score = 0;
+      item.keywords.forEach(function (kw) {
+        const k = kw.toLowerCase();
+        if (q.indexOf(k) !== -1) {
+          score += k.length >= 4 ? 3 : 2;
+        }
+      });
+      if (score > bestScore) {
+        bestScore = score;
+        bestItem = item;
+      }
+    });
+
+    return bestScore >= 2 ? bestItem : null;
+  }
+
+  function initOfflineChatbot() {
+    // Launcher button
+    const launcher = document.createElement('button');
+    launcher.type = 'button';
+    launcher.id = 'chemBotToggle';
+    launcher.className = 'chem-bot-launcher no-print';
+    document.body.appendChild(launcher);
+
+    // Chat window
+    const win = document.createElement('section');
+    win.id = 'chemBotWindow';
+    win.className = 'chem-bot-window no-print';
+    win.setAttribute('role', 'dialog');
+    document.body.appendChild(win);
+
+    const history = [];
+
+    function addMessage(sender, html) {
+      history.push({ sender: sender, html: html });
+      renderMessages();
+    }
+
+    function addWelcome() {
+      const en = getLang() === 'en';
+      history.length = 0;
+      history.push({
+        sender: 'bot',
+        html: en
+          ? 'Hello! I am the <strong>Offline Chemistry Vol. 4 Assistant</strong>. I answer questions strictly from this website’s content (Ch.10 Acids &amp; Bases, Ch.11 Electrochemistry, IPST labs, 6E+BCG plans, formulas, and videos). Try asking or click a topic below!'
+          : 'สวัสดีครับ! ผมคือ<strong>ผู้ช่วยถาม-ตอบ เคมี เล่ม 4 (แบบ Offline)</strong> ตอบเฉพาะเนื้อหาที่มีในเว็บไซต์นี้เท่านั้น (บทที่ 10 กรด-เบส, บทที่ 11 เคมีไฟฟ้า, กิจกรรม สสวท., แผน 6E+BCG, สูตร และวิดีโอ) พิมพ์คำถามหรือกดหัวข้อแนะนำด้านล่างได้เลยครับ!'
+      });
+    }
+
+    function renderMessages() {
+      const box = win.querySelector('#chemBotMessages');
+      if (!box) return;
+      box.innerHTML = '';
+      history.forEach(function (m) {
+        const div = document.createElement('div');
+        div.className = 'bot-msg ' + m.sender;
+        div.innerHTML = m.html;
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleQuery(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      const en = getLang() === 'en';
+      const escaped = clean.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      addMessage('user', escaped);
+
+      const match = searchBotAnswer(clean);
+      if (match) {
+        const body = en ? match.en : match.th;
+        const linkLabel = en ? match.linkEn : match.linkTh;
+        addMessage('bot', body + '<br><a href="' + match.link + '">' + linkLabel + '</a>');
+      } else {
+        addMessage(
+          'bot',
+          en
+            ? 'Sorry, I can only answer questions based on the content of this <strong>Chemistry Vol. 4</strong> website. Try asking about <em>acid-base theories, pH, titration, buffers, redox, E°cell, IPST labs, or 6E+BCG plans</em>.'
+            : 'ขออภัยครับ แชตบอทนี้ทำงานแบบ <strong>Offline</strong> และตอบได้เฉพาะข้อมูลที่มีอยู่ในเว็บไซต์ <strong>เคมี เล่ม 4</strong> นี้เท่านั้น ลองถามเกี่ยวกับ <em>ทฤษฎีกรด-เบส, ค่า pH, ไทเทรต, บัฟเฟอร์, รีดอกซ์, E°cell, กิจกรรม สสวท., หรือแผน 6E+BCG</em> นะครับ'
+        );
+      }
+    }
+
+    function renderChrome() {
+      const en = getLang() === 'en';
+      launcher.textContent = en ? '💬 Chem Q&A' : '💬 ถาม-ตอบเคมี';
+      launcher.setAttribute('aria-label', en ? 'Open Offline Chemistry Q&A Chatbot' : 'เปิดแชตบอทถาม-ตอบเคมีแบบออฟไลน์');
+
+      const chipsHtml = BOT_CHIPS.map(function (c) {
+        const label = en ? c.en : c.th;
+        return '<button type="button" class="bot-chip" data-bot-chip="' + label + '">' + label + '</button>';
+      }).join('');
+
+      win.innerHTML =
+        '<div class="chem-bot-header">' +
+          '<div>' +
+            '<div class="chem-bot-title">' + (en ? 'Chemistry Vol. 4 Q&A' : 'ผู้ช่วยถาม-ตอบ เคมี เล่ม 4') + '</div>' +
+            '<div class="chem-bot-sub">' + (en ? 'Offline • Website Content Only' : 'Offline • ตอบเฉพาะเนื้อหาในเว็บไซต์นี้') + '</div>' +
+          '</div>' +
+          '<div class="chem-bot-hbtns">' +
+            '<button type="button" class="chem-bot-hbtn" id="chemBotReset" title="' + (en ? 'Clear chat' : 'ล้างการสนทนา') + '">↺</button>' +
+            '<button type="button" class="chem-bot-hbtn" id="chemBotClose" title="' + (en ? 'Close' : 'ปิด') + '">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="chem-bot-messages" id="chemBotMessages"></div>' +
+        '<div class="chem-bot-chips">' + chipsHtml + '</div>' +
+        '<form class="chem-bot-form" id="chemBotForm">' +
+          '<input type="text" id="chemBotInput" autocomplete="off" placeholder="' + (en ? 'Ask about this website...' : 'พิมพ์คำถามเกี่ยวกับเนื้อหาในเว็บ...') + '">' +
+          '<button type="submit">' + (en ? 'Send' : 'ส่ง') + '</button>' +
+        '</form>';
+
+      win.querySelector('#chemBotClose').addEventListener('click', function () {
+        win.classList.remove('open');
+      });
+      win.querySelector('#chemBotReset').addEventListener('click', function () {
+        addWelcome();
+        renderMessages();
+      });
+      win.querySelectorAll('[data-bot-chip]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          handleQuery(chip.getAttribute('data-bot-chip'));
+        });
+      });
+      win.querySelector('#chemBotForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const inp = win.querySelector('#chemBotInput');
+        handleQuery(inp.value);
+        inp.value = '';
+      });
+
+      if (!history.length) addWelcome();
+      renderMessages();
+    }
+
+    launcher.addEventListener('click', function () {
+      win.classList.toggle('open');
+      if (win.classList.contains('open')) {
+        const inp = win.querySelector('#chemBotInput');
+        if (inp) inp.focus();
+      }
+    });
+
+    langListeners.push(function () {
+      if (history.length <= 1) addWelcome();
+      renderChrome();
+    });
+
+    renderChrome();
   }
 })();
