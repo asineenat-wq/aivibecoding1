@@ -1089,6 +1089,14 @@
       linkEn: 'Open Tools & Formulas →'
     },
     {
+      keywords: ['แบบฝึกหัด', 'โจทย์', 'ฝึกทำ', 'เฉลยวิธีทำ', 'exercise', 'practice problem', 'worksheet'],
+      th: 'เว็บไซต์มี<strong>แบบฝึกหัดท้ายบทตามแนว สสวท.</strong> ครบทั้ง 2 บท (บทละ 6 ข้อ รวม 12 ข้อ) พร้อมปุ่มกดดูวิธีทำและเฉลยทีละขั้น:<br>• <strong>บทที่ 10:</strong> คู่กรด-เบส, คำนวณ K<sub>a</sub>, ไฮโดรลิซิสเกลือ, pH ของ Ba(OH)<sub>2</sub>, ไทเทรต H<sub>2</sub>SO<sub>4</sub> และบัฟเฟอร์<br>• <strong>บทที่ 11:</strong> หาเลขออกซิเดชัน, ตัวรีดิวซ์/ออกซิไดส์, ดุลสมการรีดอกซ์, คำนวณ E°<sub>cell</sub>, ชุบโลหะ และวิธีแคโทดิก',
+      en: 'Each chapter includes <strong>6 IPST-style practice exercises</strong> (12 total) with collapsible step-by-step solutions covering equations, stoichiometry, pH, titration, buffers, redox balancing, E°<sub>cell</sub>, electroplating, and cathodic protection.',
+      link: 'chapter10.html#s10-exercises',
+      linkTh: 'ไปทำแบบฝึกหัดบทที่ 10 →',
+      linkEn: 'Open Ch.10 Exercises →'
+    },
+    {
       keywords: ['แบบทดสอบ', 'ข้อสอบ', 'คำถาม', 'คะแนน', 'quiz', 'test', 'exam'],
       th: 'หน้า<strong>แบบทดสอบท้ายบท</strong> มีข้อสอบปรนัยทั้งหมด <strong>16 ข้อ</strong> (บทที่ 10 จำนวน 8 ข้อ + บทที่ 11 จำนวน 8 ข้อ) สามารถเลือกกรองเฉพาะบท ตรวจคะแนนทันทีพร้อมเฉลยละเอียด และสลับภาษาไทย/อังกฤษได้ระหว่างทำข้อสอบ',
       en: 'The <strong>Review Quiz</strong> has <strong>16 multiple-choice questions</strong> (8 for Ch.10 + 8 for Ch.11) with chapter filters, instant scoring, and detailed explanations in both Thai and English.',
