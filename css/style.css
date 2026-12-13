@@ -1946,6 +1946,167 @@ body[data-page-theme] .formula-box {
   line-height: 1.65;
 }
 
+/* ==========================================================================
+   Interactive Cartoon Animation Video Player (SVG Storyboard + Voiceover)
+   ========================================================================== */
+.cartoon-player {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin: 1.15rem 0 1.5rem;
+}
+
+.cartoon-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 65%, #e2e8f0 100%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="dark"] .cartoon-stage {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 70%, #0f172a 100%);
+}
+
+.cartoon-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cartoon-scene-badge {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.cartoon-subtitle {
+  padding: 0.9rem 1.2rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  font-size: 0.96rem;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.cartoon-subtitle strong {
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+  color: var(--page-accent, var(--primary-dark));
+  font-size: 0.98rem;
+}
+
+.cartoon-progress-wrap {
+  height: 6px;
+  background: var(--border);
+  width: 100%;
+}
+
+.cartoon-progress-bar {
+  height: 100%;
+  width: 25%;
+  background: var(--btn-gradient);
+  transition: width 0.35s ease;
+}
+
+.cartoon-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+}
+
+.cartoon-btn-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.c-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.c-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.c-btn.primary {
+  background: var(--btn-gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+.c-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Cartoon SVG Keyframe Animations */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hopRight {
+  0% { transform: translate(0px, 0px); }
+  50% { transform: translate(115px, -48px); }
+  100% { transform: translate(230px, 0px); }
+}
+
+@keyframes dripDrop {
+  0% { transform: translateY(0px); opacity: 1; }
+  85% { transform: translateY(72px); opacity: 1; }
+  100% { transform: translateY(82px); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes flowWire {
+  0% { transform: translate(0px, 0px); }
+  33% { transform: translate(140px, -45px); }
+  66% { transform: translate(290px, -45px); }
+  100% { transform: translate(390px, 0px); }
+}
+
+.anim-float { animation: floatY 2.4s ease-in-out infinite; }
+.anim-hop { animation: hopRight 2.2s ease-in-out infinite; }
+.anim-drip { animation: dripDrop 1.4s ease-in infinite; }
+.anim-glow { animation: pulseGlow 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-flow { animation: flowWire 2.4s linear infinite; }
+
 /* Footer */
 footer {
   border-top: 1px solid var(--border);

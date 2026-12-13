@@ -1105,6 +1105,14 @@
       linkEn: 'Start Review Quiz →'
     },
     {
+      keywords: ['การ์ตูน', 'แอนิเมชัน', 'เสียงพากย์', 'cartoon', 'animation', 'voiceover'],
+      th: 'เว็บไซต์มี<strong>วิดีโอการ์ตูนแอนิเมชันประกอบบทเรียนพร้อมเสียงพากย์ ไทย/อังกฤษ</strong> จำนวน 2 ตอน (ตอนละ 4 ฉาก ทำงานแบบ Offline ได้):<br>• <strong>ตอนที่ 1 (บทที่ 10):</strong> การผจญภัยของน้องโปรตอน H⁺ กับแก๊งกรด-เบส<br>• <strong>ตอนที่ 2 (บทที่ 11):</strong> ภารกิจวิ่งผลัดอิเล็กตรอน e⁻ ในเซลล์ไฟฟ้า',
+      en: 'Watch <strong>2 interactive animated cartoon episodes</strong> (4 scenes each, with TH/EN voiceover &amp; offline support):<br>• <strong>Ep.1 (Ch.10):</strong> Adventures of Proton H⁺ &amp; The Acid-Base Squad<br>• <strong>Ep.2 (Ch.11):</strong> Electron e⁻ Relay Mission in Electrochemistry',
+      link: 'chapter10.html#s10-cartoon',
+      linkTh: '▶️ ชมการ์ตูนตอนที่ 1 →',
+      linkEn: '▶️ Watch Cartoon Ep.1 →'
+    },
+    {
       keywords: ['วิดีโอ', 'คลิป', 'youtube', 'project 14', 'proj14', 'video'],
       th: 'เว็บไซต์มี<strong>วิดีโอการสอนจาก Project 14 (สสวท.)</strong> ทั้งหมด 6 คลิป:<br>• <strong>บทที่ 10:</strong> คู่กรด-เบส, pH สารละลายกรด-เบส, การไทเทรตกรด-เบส<br>• <strong>บทที่ 11:</strong> เลขออกซิเดชัน, การดุลสมการรีดอกซ์, องค์ประกอบเซลล์เคมีไฟฟ้า',
       en: 'The site embeds <strong>6 official IPST Project 14 YouTube videos</strong>: 3 for Chapter 10 (Conjugate Pairs, pH, Titration) and 3 for Chapter 11 (Oxidation Numbers, Redox Balancing, Cell Components).',
