@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tutor ถาม-ตอบทุกเรื่อง | เคมี เล่ม 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page-theme="tutor" data-title-th="AI Tutor ถาม-ตอบทุกเรื่อง | เคมี เล่ม 4" data-title-en="AI Tutor — Ask Anything | Chemistry Vol. 4">
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">Ch4</span>
+        <span class="lang-th">เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry 4</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a></li>
+        <li><a href="chapter10.html"><span class="lang-th">บทที่ 10 กรด-เบส</span><span class="lang-en">Ch.10 Acids &amp; Bases</span></a></li>
+        <li><a href="chapter11.html"><span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span><span class="lang-en">Ch.11 Electrochemistry</span></a></li>
+        <li><a href="lesson-plan.html"><span class="lang-th">แผนการสอน 6E+BCG</span><span class="lang-en">6E+BCG Plan</span></a></li>
+        <li><a href="tools.html"><span class="lang-th">เครื่องมือ &amp; สูตร</span><span class="lang-en">Tools &amp; Formulas</span></a></li>
+        <li><a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a></li>
+        <li><a href="students.html"><span class="lang-th">บันทึกนักเรียน</span><span class="lang-en">Students</span></a></li>
+        <li><a href="tutor.html" class="active"><span class="lang-th">Tutor</span><span class="lang-en">Tutor</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">🌐 EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดกลางวัน/กลางคืน">🌙 กลางคืน</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="chapter-tag tag-tool">
+        <span class="lang-th">🤖 Google Gemini AI Tutor • ถาม-ตอบได้ทุกเรื่อง ตลอด 24 ชม.</span>
+        <span class="lang-en">🤖 Google Gemini AI Tutor • 24/7 Q&amp;A on Any Topic</span>
+      </span>
+      <h1>
+        <span class="lang-th">AI Tutor ผู้ช่วยสอนส่วนตัว</span>
+        <span class="lang-en">AI Tutor — Personal Study Assistant</span>
+      </h1>
+      <p>
+        <span class="lang-th">สอบถามได้ทุกเรื่อง ทั้งเนื้อหาเคมี เล่ม 4 (กรด-เบส, เคมีไฟฟ้า, โจทย์คำนวณ, แผนการสอน 6E+BCG) และความรู้ทั่วไปทุกสาขาวิชา อธิบายเข้าใจง่ายเป็นขั้นตอน</span>
+        <span class="lang-en">Ask anything — from Chemistry Vol. 4 (Acids &amp; Bases, Electrochemistry, calculations, 6E+BCG plans) to general knowledge across all subjects, explained step by step.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Tutor Workspace -->
+  <main class="container section">
+    <div class="tutor-layout">
+      <!-- Sidebar: Topic Mode & Model Settings -->
+      <aside class="tutor-sidebar">
+        <div class="tutor-panel">
+          <h3>
+            <span>🎯</span>
+            <span class="lang-th">เลือกโหมดหัวข้อคำถาม</span>
+            <span class="lang-en">Topic Focus Mode</span>
+          </h3>
+          <div class="tutor-topic-list" id="tutorTopicList">
+            <button type="button" class="tutor-topic-btn active" data-topic="all">
+              <span>✨</span>
+              <span class="lang-th">ถาม-ตอบได้ทุกเรื่อง (แนะนำ)</span>
+              <span class="lang-en">All Topics (Recommended)</span>
+            </button>
+            <button type="button" class="tutor-topic-btn" data-topic="ch10">
+              <span>🧪</span>
+              <span class="lang-th">บทที่ 10 กรด-เบส</span>
+              <span class="lang-en">Ch.10 Acids &amp; Bases</span>
+            </button>
+            <button type="button" class="tutor-topic-btn" data-topic="ch11">
+              <span>⚡</span>
+              <span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span>
+              <span class="lang-en">Ch.11 Electrochemistry</span>
+            </button>
+            <button type="button" class="tutor-topic-btn" data-topic="calc">
+              <span>🧮</span>
+              <span class="lang-th">ฝึกแก้โจทย์คำนวณทีละขั้น</span>
+              <span class="lang-en">Step-by-Step Problem Solving</span>
+            </button>
+            <button type="button" class="tutor-topic-btn" data-topic="bcg">
+              <span>🌱</span>
+              <span class="lang-th">แผนการสอน 6E + BCG</span>
+              <span class="lang-en">6E + BCG Lesson Planning</span>
+            </button>
+            <button type="button" class="tutor-topic-btn" data-topic="general">
+              <span>🌍</span>
+              <span class="lang-th">ความรู้ทั่วไป / วิชาอื่น ๆ</span>
+              <span class="lang-en">General Knowledge / Other Subjects</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tutor-panel">
+          <h3>
+            <span>⚙️</span>
+            <span class="lang-th">โมเดล Google AI (ฟรีล่าสุด)</span>
+            <span class="lang-en">Google AI Model (Latest Free)</span>
+          </h3>
+          <label class="field-label" for="tutorModelSelect" style="font-size:0.84rem;">
+            <span class="lang-th">เลือกโมเดล Gemini</span>
+            <span class="lang-en">Select Gemini Model</span>
+          </label>
+          <select id="tutorModelSelect" class="tutor-model-select" style="margin-bottom:0.75rem;">
+            <option value="gemini-3.6-flash" selected>Gemini 3.6 Flash (ล่าสุด • แนะนำ)</option>
+            <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest (เร็วมาก)</option>
+            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
+            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
+          </select>
+
+          <details open style="font-size:0.84rem;color:var(--text-muted);">
+            <summary style="cursor:pointer;font-weight:600;color:var(--text);margin-bottom:0.45rem;">
+              <span class="lang-th">🔑 ตั้งค่า Google API Key</span>
+              <span class="lang-en">🔑 Google API Key Settings</span>
+            </summary>
+            <p style="margin-bottom:0.45rem;font-size:0.8rem;">
+              <span class="lang-th">วาง Google AI API Key ของคุณที่นี่ (เก็บไว้เฉพาะในเบราว์เซอร์ของคุณ เพื่อความปลอดภัย)</span>
+              <span class="lang-en">Paste your Google AI API Key here (stored locally in your browser only for security).</span>
+            </p>
+            <input type="password" id="tutorApiKeyInput" class="tutor-api-input" placeholder="วาง Google API Key ที่นี่..." autocomplete="off">
+            <div style="display:flex;gap:0.4rem;margin-top:0.45rem;">
+              <button type="button" id="tutorSaveKeyBtn" class="tutor-mini-btn" style="flex:1;padding:0.35rem 0.5rem;">
+                <span class="lang-th">บันทึกคีย์</span><span class="lang-en">Save Key</span>
+              </button>
+              <button type="button" id="tutorResetKeyBtn" class="tutor-mini-btn" style="flex:1;padding:0.35rem 0.5rem;">
+                <span class="lang-th">ล้างคีย์</span><span class="lang-en">Clear Key</span>
+              </button>
+            </div>
+            <div id="tutorKeyStatus" style="margin-top:0.35rem;font-size:0.78rem;color:var(--accent-green);"></div>
+          </details>
+        </div>
+
+        <div class="tutor-panel" style="font-size:0.86rem;color:var(--text-muted);">
+          <h3>
+            <span>💡</span>
+            <span class="lang-th">เคล็ดลับการถาม Tutor</span>
+            <span class="lang-en">Tips for Better Answers</span>
+          </h3>
+          <ul style="margin:0 0 0 1.15rem;padding:0;">
+            <li class="lang-th">พิมพ์โจทย์เคมีหรือข้อสงสัยได้ทั้งภาษาไทยและอังกฤษ</li>
+            <li class="lang-th">ขอให้ "อธิบายแบบเข้าใจง่ายพร้อมยกตัวอย่าง" หรือ "ออกข้อสอบ 3 ข้อพร้อมเฉลย" ได้</li>
+            <li class="lang-th">กด Enter เพื่อส่ง หรือ Shift + Enter เพื่อขึ้นบรรทัดใหม่</li>
+            <li class="lang-en">Ask in Thai or English on any subject or chemistry problem.</li>
+            <li class="lang-en">Ask to "explain simply with examples" or "generate 3 practice questions with solutions".</li>
+            <li class="lang-en">Press Enter to send, or Shift + Enter for a new line.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <section class="tutor-chat-card" aria-label="AI Tutor Chat">
+        <div class="tutor-chat-header">
+          <div class="tutor-chat-title">
+            <div class="tutor-avatar">🤖</div>
+            <div>
+              <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:1.05rem;">
+                <span class="lang-th">AI Tutor (Google Gemini)</span>
+                <span class="lang-en">AI Tutor (Google Gemini)</span>
+              </div>
+              <div class="tutor-status-badge">
+                <span class="tutor-status-dot"></span>
+                <span id="tutorActiveModelLabel">Gemini 3.6 Flash • พร้อมตอบคำถามทุกเรื่อง</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="tutor-mini-btn" id="tutorClearBtn" style="padding:0.38rem 0.72rem;font-size:0.82rem;">
+              <span class="lang-th">🗑️ เริ่มแชทใหม่</span>
+              <span class="lang-en">🗑️ New Chat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Feed -->
+        <div class="tutor-messages" id="tutorMessages" role="log" aria-live="polite"></div>
+
+        <!-- Quick Starter Chips -->
+        <div class="tutor-quick-bar" id="tutorQuickBar"></div>
+
+        <!-- Input Composer -->
+        <form class="tutor-composer" id="tutorForm">
+          <textarea
+            id="tutorInput"
+            class="tutor-input"
+            rows="1"
+            placeholder="พิมพ์คำถามที่อยากรู้ได้เลย เช่น วิธีคำนวณค่า pH, หลักการเซลล์กัลวานิก หรือเรื่องทั่วไป..."
+            aria-label="พิมพ์คำถามถึง AI Tutor"
+          ></textarea>
+          <button type="submit" class="tutor-send-btn" id="tutorSendBtn">
+            <span class="lang-th">ส่งคำถาม ➤</span>
+            <span class="lang-en">Send ➤</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — AI Tutor ถาม-ตอบทุกเรื่อง • ครูผู้สอน: <strong>ครูศินีนาถ จันดี</strong></span>
+        <span class="lang-en"><strong>Chemistry Volume 4</strong> — AI Tutor Q&amp;A • Instructor: <strong>Kru Sineenat Chandee</strong></span>
+      </div>
+      <div>
+        <a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a> &nbsp;•&nbsp;
+        <a href="chapter10.html"><span class="lang-th">บทที่ 10</span><span class="lang-en">Ch.10</span></a> &nbsp;•&nbsp;
+        <a href="chapter11.html"><span class="lang-th">บทที่ 11</span><span class="lang-en">Ch.11</span></a> &nbsp;•&nbsp;
+        <a href="tools.html"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Tools</span></a> &nbsp;•&nbsp;
+        <a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a> &nbsp;•&nbsp;
+        <a href="tutor.html"><span class="lang-th">Tutor</span><span class="lang-en">Tutor</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/tutor.js"></script>
+</body>
+</html>
