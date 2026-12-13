@@ -10,7 +10,8 @@
   const LS_RECORDS = 'chem4-student-records';
   const LS_CONFIG = 'chem4-gs-config';
   const DEFAULT_SHEET_ID = '1zKacU-BNAERCLZ0anw4mxDDfmjsIPkCBMX7O1EWCaLo';
-  const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
+  const OLD_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
+  const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbziXQEDJ7q_-aEHkLzHezVJDCVhWB0u3PIcattxC1S_veZh2qCJ92K_haRHbReJw68U/exec';
 
   function getLang() {
     return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'th';
@@ -25,10 +26,11 @@
   function loadConfig() {
     try {
       const parsed = JSON.parse(localStorage.getItem(LS_CONFIG) || '{}');
+      const url = (!parsed.webAppUrl || parsed.webAppUrl === OLD_WEB_APP_URL) ? DEFAULT_WEB_APP_URL : parsed.webAppUrl;
       return {
         sheetId: parsed.sheetId || DEFAULT_SHEET_ID,
         sheetName: parsed.sheetName || 'Sheet1',
-        webAppUrl: parsed.webAppUrl || DEFAULT_WEB_APP_URL
+        webAppUrl: url
       };
     } catch (e) {
       return { sheetId: DEFAULT_SHEET_ID, sheetName: 'Sheet1', webAppUrl: DEFAULT_WEB_APP_URL };

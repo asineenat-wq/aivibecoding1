@@ -1016,11 +1016,12 @@
         localStorage.setItem('chem4-student-records', JSON.stringify(rows));
 
         const DEFAULT_SHEET_ID = '1zKacU-BNAERCLZ0anw4mxDDfmjsIPkCBMX7O1EWCaLo';
-        const DEFAULT_GS_WEBAPP = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
+        const OLD_GS_WEBAPP = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
+        const DEFAULT_GS_WEBAPP = 'https://script.google.com/macros/s/AKfycbziXQEDJ7q_-aEHkLzHezVJDCVhWB0u3PIcattxC1S_veZh2qCJ92K_haRHbReJw68U/exec';
         let gsCfg = {};
         try { gsCfg = JSON.parse(localStorage.getItem('chem4-gs-config') || '{}'); } catch (e) {}
         const targetSheetId = gsCfg.sheetId || DEFAULT_SHEET_ID;
-        const targetWebAppUrl = gsCfg.webAppUrl || DEFAULT_GS_WEBAPP;
+        const targetWebAppUrl = (!gsCfg.webAppUrl || gsCfg.webAppUrl === OLD_GS_WEBAPP) ? DEFAULT_GS_WEBAPP : gsCfg.webAppUrl;
 
         if (targetWebAppUrl) {
           submitStatus.innerHTML = en ? '⏳ Submitting score to Google Sheets...' : '⏳ กำลังส่งคะแนนไปยัง Google Sheets...';
