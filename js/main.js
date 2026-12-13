@@ -154,6 +154,22 @@
     const navbar = document.querySelector('.navbar');
     if (!navbar) return;
 
+    // Create backdrop for mobile sidebar drawer
+    const sbBackdrop = document.createElement('div');
+    sbBackdrop.id = 'sidebarBackdrop';
+    sbBackdrop.className = 'sidebar-backdrop no-print';
+    document.body.appendChild(sbBackdrop);
+
+    function closeSidebar() {
+      navbar.classList.remove('sidebar-open');
+      sbBackdrop.classList.remove('open');
+    }
+
+    sbBackdrop.addEventListener('click', closeSidebar);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSidebar();
+    });
+
     // Create always-visible Quick Display Toolbar right beneath the navbar
     const bar = document.createElement('div');
     bar.id = 'displayToolbar';
@@ -178,6 +194,7 @@
       bar.innerHTML =
         '<div class="container display-toolbar-inner">' +
           '<div class="toolbar-group">' +
+            '<button type="button" class="mobile-sidebar-btn" id="mobileSidebarToggle">☰ ' + (en ? 'Menu' : 'เมนู') + '</button>' +
             '<span class="toolbar-label">' + (en ? '🔤 Font Size:' : '🔤 ขนาดตัวอักษร:') + '</span>' +
             '<button type="button" class="tb-btn" id="fontDecBtn" title="' + (en ? 'Decrease font size' : 'ลดขนาดตัวอักษร') + '">A−</button>' +
             '<span class="tb-scale-badge" id="fontScaleValue">' + Math.round(currentFontScale * 100) + '%</span>' +
@@ -190,6 +207,14 @@
             '<button type="button" class="tb-btn" id="openQrModalBtn" title="' + (en ? 'Show Website QR Code' : 'แสดง QR Code เข้าสู่เว็บไซต์') + '">📱 QR Code</button>' +
           '</div>' +
         '</div>';
+
+      const mobBtn = bar.querySelector('#mobileSidebarToggle');
+      if (mobBtn) {
+        mobBtn.addEventListener('click', function () {
+          const isOpen = navbar.classList.toggle('sidebar-open');
+          sbBackdrop.classList.toggle('open', isOpen);
+        });
+      }
 
       bar.querySelector('#fontDecBtn').addEventListener('click', function () {
         applyFontScale(currentFontScale - 0.1);
