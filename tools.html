@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เครื่องมือคำนวณ &amp; รวมสูตร | เคมี เล่ม 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-th="เครื่องมือคำนวณ & รวมสูตร | เคมี เล่ม 4" data-title-en="Calculators & Formula Sheet | Chemistry Vol. 4">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">Ch4</span>
+        <span class="lang-th">เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry 4</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a></li>
+        <li><a href="chapter10.html"><span class="lang-th">บทที่ 10 กรด-เบส</span><span class="lang-en">Ch.10 Acids &amp; Bases</span></a></li>
+        <li><a href="chapter11.html"><span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span><span class="lang-en">Ch.11 Electrochemistry</span></a></li>
+        <li><a href="lesson-plan.html"><span class="lang-th">แผนการสอน 6E+BCG</span><span class="lang-en">6E+BCG Plan</span></a></li>
+        <li><a href="tools.html" class="active"><span class="lang-th">เครื่องมือ &amp; สูตร</span><span class="lang-en">Tools &amp; Formulas</span></a></li>
+        <li><a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">🌐 EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดกลางวัน/กลางคืน">🌙 กลางคืน</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <span class="chapter-tag tag-tool">Interactive Lab &amp; Cheat Sheet</span>
+      <h1>
+        <span class="lang-th">เครื่องมือคำนวณ &amp; รวมสูตรสำคัญ</span>
+        <span class="lang-en">Calculators &amp; Formula Cheat Sheet</span>
+      </h1>
+      <p>
+        <span class="lang-th">ทดลองเลื่อนสเกล pH คำนวณความเข้มข้นกรด-เบส คำนวณค่า E°<sub>cell</sub> และทบทวนสูตรสำคัญทั้งหมดของเคมี เล่ม 4</span>
+        <span class="lang-en">Explore the interactive pH scale, calculate strong acid/base pH and E°<sub>cell</sub>, and review all essential formulas.</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="container section">
+    <!-- 1. Interactive pH Scale -->
+    <section class="tool-card" id="ph-scale">
+      <span class="chapter-tag tag-ch10">
+        <span class="lang-th">บทที่ 10 • จำลองการทดลอง</span>
+        <span class="lang-en">Chapter 10 • Simulator</span>
+      </span>
+      <h2>
+        <span class="lang-th">แถบสเกล pH แบบโต้ตอบ (Universal Indicator)</span>
+        <span class="lang-en">Interactive pH Scale (Universal Indicator)</span>
+      </h2>
+      <p style="color:var(--text-muted);">
+        <span class="lang-th">เลื่อนแถบด้านล่างเพื่อสังเกตสีของยูนิเวอร์แซลอินดิเคเตอร์ ความเข้มข้นของไอออน และตัวอย่างสารในชีวิตประจำวัน</span>
+        <span class="lang-en">Drag the slider below to inspect universal indicator colors, ion concentrations, and everyday substance examples.</span>
+      </p>
+
+      <div class="ph-mini-bar"></div>
+      <input type="range" id="phSlider" min="0" max="14" step="1" value="7" aria-label="Adjust pH">
+      <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);margin-bottom:1.1rem;">
+        <span>0</span><span>2</span><span>4</span><span>6</span><span>7</span><span>8</span><span>10</span><span>12</span><span>14</span>
+      </div>
+
+      <div class="result-panel">
+        <div class="ph-swatch">
+          <div class="ph-circle" id="phCircle">pH 7</div>
+          <div>
+            <h3 id="phType" style="margin-bottom:0.25rem;">เป็นกลาง (pOH = 7)</h3>
+            <div id="phExample" style="margin-bottom:0.25rem;">ตัวอย่างสาร: น้ำบริสุทธิ์ที่ 25 °C</div>
+            <div id="phIons" style="font-size:0.93rem;color:var(--text-muted);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Calculators -->
+    <div class="grid-2" id="calculators">
+      <!-- pH Calculator -->
+      <section class="tool-card" style="margin-bottom:0;">
+        <span class="chapter-tag tag-ch10">
+          <span class="lang-th">บทที่ 10 • เครื่องคำนวณ</span>
+          <span class="lang-en">Chapter 10 • Calculator</span>
+        </span>
+        <h2>
+          <span class="lang-th">คำนวณ pH / pOH (กรดแก่-เบสแก่)</span>
+          <span class="lang-en">pH / pOH Calculator (Strong Acids &amp; Bases)</span>
+        </h2>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="chemKind">
+              <span class="lang-th">ชนิดสารละลาย</span>
+              <span class="lang-en">Solution Type</span>
+            </label>
+            <select id="chemKind"></select>
+          </div>
+          <div>
+            <label class="field-label" for="chemConc">
+              <span class="lang-th">ความเข้มข้น (mol/L หรือ M)</span>
+              <span class="lang-en">Concentration (mol/L or M)</span>
+            </label>
+            <input type="number" id="chemConc" value="0.01" step="0.001" min="0.0000001">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="calcPhBtn" type="button">
+          <span class="lang-th">คำนวณค่า pH</span>
+          <span class="lang-en">Calculate pH</span>
+        </button>
+        <div class="result-panel" id="phCalcResult"></div>
+      </section>
+
+      <!-- E°cell Calculator -->
+      <section class="tool-card" id="ecell-calc" style="margin-bottom:0;">
+        <span class="chapter-tag tag-ch11">
+          <span class="lang-th">บทที่ 11 • เครื่องคำนวณ</span>
+          <span class="lang-en">Chapter 11 • Calculator</span>
+        </span>
+        <h2>
+          <span class="lang-th">คำนวณศักย์ไฟฟ้าเซลล์กัลวานิก (E°<sub>cell</sub>)</span>
+          <span class="lang-en">Galvanic Cell Potential (E°<sub>cell</sub>)</span>
+        </h2>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="halfCellA">
+              <span class="lang-th">ครึ่งเซลล์ที่ 1</span>
+              <span class="lang-en">Half-Cell 1</span>
+            </label>
+            <select id="halfCellA"></select>
+          </div>
+          <div>
+            <label class="field-label" for="halfCellB">
+              <span class="lang-th">ครึ่งเซลล์ที่ 2</span>
+              <span class="lang-en">Half-Cell 2</span>
+            </label>
+            <select id="halfCellB"></select>
+          </div>
+        </div>
+        <div class="result-panel" id="ecellResult"></div>
+      </section>
+    </div>
+
+    <!-- 3. Formula Cheat Sheet -->
+    <section class="section" style="padding-bottom:0;">
+      <div class="section-header">
+        <h2>
+          <span class="lang-th">สรุปสูตรสำคัญ เคมี เล่ม 4</span>
+          <span class="lang-en">Essential Formula Cheat Sheet</span>
+        </h2>
+        <p>
+          <span class="lang-th">กรองดูสูตรตามบทเรียนเพื่อใช้อ่านทบทวนก่อนสอบ</span>
+          <span class="lang-en">Filter formulas by chapter for quick exam review.</span>
+        </p>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="pill active" data-formula-filter="all">
+          <span class="lang-th">ทั้งหมด</span><span class="lang-en">All</span>
+        </button>
+        <button type="button" class="pill" data-formula-filter="ch10">
+          <span class="lang-th">บทที่ 10 กรด-เบส</span><span class="lang-en">Ch.10 Acids &amp; Bases</span>
+        </button>
+        <button type="button" class="pill" data-formula-filter="ch11">
+          <span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span><span class="lang-en">Ch.11 Electrochemistry</span>
+        </button>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" data-formula-cat="ch10">
+          <span class="chapter-tag tag-ch10"><span class="lang-th">บทที่ 10</span><span class="lang-en">Chapter 10</span></span>
+          <h3><span class="lang-th">ความสัมพันธ์ pH และ pOH</span><span class="lang-en">pH &amp; pOH Relations</span></h3>
+          <div class="formula-box">pH = -log[H<sub>3</sub>O<sup>+</sup>]<br>pOH = -log[OH<sup>-</sup>]<br>pH + pOH = 14</div>
+        </div>
+
+        <div class="card" data-formula-cat="ch10">
+          <span class="chapter-tag tag-ch10"><span class="lang-th">บทที่ 10</span><span class="lang-en">Chapter 10</span></span>
+          <h3><span class="lang-th">การแตกตัวของกรดอ่อน / เบสอ่อน</span><span class="lang-en">Weak Acid / Base Ionization</span></h3>
+          <div class="formula-box">[H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> · C<sub>a</sub>)<br>[OH<sup>-</sup>] ≈ √(K<sub>b</sub> · C<sub>b</sub>)<br>K<sub>a</sub> · K<sub>b</sub> = K<sub>w</sub> = 10<sup>-14</sup></div>
+        </div>
+
+        <div class="card" data-formula-cat="ch10">
+          <span class="chapter-tag tag-ch10"><span class="lang-th">บทที่ 10</span><span class="lang-en">Chapter 10</span></span>
+          <h3><span class="lang-th">การไทเทรต &amp; บัฟเฟอร์</span><span class="lang-en">Titration &amp; Buffers</span></h3>
+          <div class="formula-box">aC<sub>a</sub>V<sub>a</sub> = bC<sub>b</sub>V<sub>b</sub><br>pH = pK<sub>a</sub> + log([A<sup>-</sup>]/[HA])</div>
+        </div>
+
+        <div class="card" data-formula-cat="ch11">
+          <span class="chapter-tag tag-ch11"><span class="lang-th">บทที่ 11</span><span class="lang-en">Chapter 11</span></span>
+          <h3><span class="lang-th">ศักย์ไฟฟ้ามาตรฐานของเซลล์</span><span class="lang-en">Standard Cell Potential</span></h3>
+          <div class="formula-box">
+            E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub><br>
+            <span class="lang-th">E°<sub>cell</sub> &gt; 0 : ปฏิกิริยาเกิดเองได้</span>
+            <span class="lang-en">E°<sub>cell</sub> &gt; 0 : Spontaneous reaction</span>
+          </div>
+        </div>
+
+        <div class="card" data-formula-cat="ch11">
+          <span class="chapter-tag tag-ch11"><span class="lang-th">บทที่ 11</span><span class="lang-en">Chapter 11</span></span>
+          <h3><span class="lang-th">แผนภาพเซลล์กัลวานิก</span><span class="lang-en">Galvanic Cell Notation</span></h3>
+          <div class="formula-box">
+            <span class="lang-th">แอโนด | ไอออน || ไอออน | แคโทด<br>ออกซิเดชัน (ซ้าย) → รีดักชัน (ขวา)</span>
+            <span class="lang-en">Anode | Ion || Ion | Cathode<br>Oxidation (left) → Reduction (right)</span>
+          </div>
+        </div>
+
+        <div class="card" data-formula-cat="ch11">
+          <span class="chapter-tag tag-ch11"><span class="lang-th">บทที่ 11</span><span class="lang-en">Chapter 11</span></span>
+          <h3><span class="lang-th">ทิศทางกระแสในเซลล์ไฟฟ้า</span><span class="lang-en">Electron Flow &amp; Polarity</span></h3>
+          <div class="formula-box">
+            <span class="lang-th">e<sup>-</sup> ไหลจาก แอโนด → แคโทด เสมอ<br>กัลวานิก: แอโนด(−), แคโทด(+)<br>อิเล็กโทรลิติก: แอโนด(+), แคโทด(−)</span>
+            <span class="lang-en">e<sup>-</sup> always flows Anode → Cathode<br>Galvanic: Anode(−), Cathode(+)<br>Electrolytic: Anode(+), Cathode(−)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — เครื่องมือคำนวณและสรุปสูตร</span>
+        <span class="lang-en"><strong>Chemistry Volume 4</strong> — Calculators &amp; Formula Sheet</span>
+      </div>
+      <div>
+        <a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a> &nbsp;•&nbsp;
+        <a href="chapter10.html"><span class="lang-th">บทที่ 10</span><span class="lang-en">Ch.10</span></a> &nbsp;•&nbsp;
+        <a href="chapter11.html"><span class="lang-th">บทที่ 11</span><span class="lang-en">Ch.11</span></a> &nbsp;•&nbsp;
+        <a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

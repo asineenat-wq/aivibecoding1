@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 10 กรด-เบส | เคมี เล่ม 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-th="บทที่ 10 กรด-เบส | เคมี เล่ม 4" data-title-en="Chapter 10: Acids & Bases | Chemistry Vol. 4">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">Ch4</span>
+        <span class="lang-th">เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry 4</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a></li>
+        <li><a href="chapter10.html" class="active"><span class="lang-th">บทที่ 10 กรด-เบส</span><span class="lang-en">Ch.10 Acids &amp; Bases</span></a></li>
+        <li><a href="chapter11.html"><span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span><span class="lang-en">Ch.11 Electrochemistry</span></a></li>
+        <li><a href="lesson-plan.html"><span class="lang-th">แผนการสอน 6E+BCG</span><span class="lang-en">6E+BCG Plan</span></a></li>
+        <li><a href="tools.html"><span class="lang-th">เครื่องมือ &amp; สูตร</span><span class="lang-en">Tools &amp; Formulas</span></a></li>
+        <li><a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">🌐 EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดกลางวัน/กลางคืน">🌙 กลางคืน</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <span class="chapter-tag tag-ch10"><span class="lang-th">บทที่ 10 • เคมี เล่ม 4</span><span class="lang-en">Chapter 10 • Chemistry Vol. 4</span></span>
+      <h1><span class="lang-th">กรด-เบส (Acids and Bases)</span><span class="lang-en">Acids and Bases</span></h1>
+      <p>
+        <span class="lang-th">ศึกษาทฤษฎีกรด-เบส การแตกตัวของอิเล็กโทรไลต์ สมบัติของเกลือ การคำนวณค่า pH การไทเทรต และสารละลายบัฟเฟอร์</span>
+        <span class="lang-en">Explore acid-base theories, ionization equilibria, salt hydrolysis, pH calculations, titration curves, and buffer solutions.</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="container lesson-layout">
+    <!-- Sidebar TOC -->
+    <aside class="toc" aria-label="Chapter 10 Table of Contents">
+      <h3><span class="lang-th">สารบัญบทที่ 10</span><span class="lang-en">Chapter 10 Contents</span></h3>
+      <ul>
+        <li><a href="#s10-1"><span class="lang-th">10.1 ทฤษฎีกรด-เบส</span><span class="lang-en">10.1 Acid-Base Theories</span></a></li>
+        <li><a href="#s10-2"><span class="lang-th">10.2 คู่กรด-เบส</span><span class="lang-en">10.2 Conjugate Pairs</span></a></li>
+        <li><a href="#s10-3"><span class="lang-th">10.3 การแตกตัวของกรด เบส และน้ำ</span><span class="lang-en">10.3 Ionization &amp; Water</span></a></li>
+        <li><a href="#s10-4"><span class="lang-th">10.4 สมบัติกรด-เบสของเกลือ</span><span class="lang-en">10.4 Salt Hydrolysis</span></a></li>
+        <li><a href="#s10-5"><span class="lang-th">10.5 pH ของสารละลายกรด-เบส</span><span class="lang-en">10.5 pH of Solutions</span></a></li>
+        <li><a href="#s10-6"><span class="lang-th">10.6 ปฏิกิริยาระหว่างกรดและเบส</span><span class="lang-en">10.6 Acid-Base Reactions</span></a></li>
+        <li><a href="#s10-7"><span class="lang-th">10.7 การไทเทรตกรด-เบส</span><span class="lang-en">10.7 Acid-Base Titration</span></a></li>
+        <li><a href="#s10-8"><span class="lang-th">10.8 สารละลายบัฟเฟอร์</span><span class="lang-en">10.8 Buffer Solutions</span></a></li>
+        <li><a href="#s10-9"><span class="lang-th">10.9 การประยุกต์ใช้ความรู้</span><span class="lang-en">10.9 Applications</span></a></li>
+        <li><a href="#s10-videos"><span class="lang-th">🎬 วิดีโอบทที่ 10 (สสวท.)</span><span class="lang-en">🎬 Ch.10 Videos (IPST)</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Lesson Content -->
+    <div class="lesson-content">
+      <figure class="lesson-figure">
+        <img src="images/ch10-acids-bases.jpg" alt="Acid-Base Titration and Natural Indicators" loading="eager">
+        <figcaption>
+          <span class="lang-th">ภาพประกอบบทที่ 10: การไทเทรตกรด-เบสด้วยฟีนอล์ฟทาลีน และเฉดสีของอินดิเคเตอร์จากสารละลายและพืชธรรมชาติ</span>
+          <span class="lang-en">Chapter 10 Illustration: Acid-base titration endpoint with phenolphthalein alongside synthetic and natural pH indicators.</span>
+        </figcaption>
+      </figure>
+      <!-- 10.1 -->
+      <article class="lesson-section" id="s10-1">
+        <h2><span class="sec-num">10.1</span> <span class="lang-th">ทฤษฎีกรด-เบส</span><span class="lang-en">Acid-Base Theories</span></h2>
+        <p class="lang-th">นักเคมีได้พัฒนาทฤษฎีกรด-เบสเพื่ออธิบายสมบัติของสารให้ครอบคลุมมากขึ้นตามลำดับ ดังตารางต่อไปนี้</p>
+        <p class="lang-en">Chemists developed three major acid-base theories with progressively broader scope:</p>
+        <div class="table-wrap lang-th">
+          <table>
+            <thead>
+              <tr>
+                <th>ทฤษฎี</th>
+                <th>นิยามของกรด (Acid)</th>
+                <th>นิยามของเบส (Base)</th>
+                <th>ขอบเขต / ข้อจำกัด</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>อาร์เรเนียส</strong><br>(Arrhenius)</td>
+                <td>ละลายน้ำแล้วแตกตัวให้ H<sup>+</sup> (หรือ H<sub>3</sub>O<sup>+</sup>)</td>
+                <td>ละลายน้ำแล้วแตกตัวให้ OH<sup>-</sup></td>
+                <td>ใช้ได้เฉพาะสารที่ละลายน้ำเท่านั้น อธิบาย NH<sub>3</sub> ได้ไม่ชัด</td>
+              </tr>
+              <tr>
+                <td><strong>เบรินสเตด-ลาวรี</strong><br>(Brønsted-Lowry)</td>
+                <td>สารที่<strong>ให้โปรตอน (H<sup>+</sup>)</strong> แก่สารอื่น</td>
+                <td>สารที่<strong>รับโปรตอน (H<sup>+</sup>)</strong> จากสารอื่น</td>
+                <td>ใช้ได้ทั้งในน้ำและนอกน้ำ แต่ต้องมีการถ่ายโอน H<sup>+</sup></td>
+              </tr>
+              <tr>
+                <td><strong>ลิวอิส</strong><br>(Lewis)</td>
+                <td>สารที่<strong>รับคู่อิเล็กตรอน</strong> (Electron pair acceptor)</td>
+                <td>สารที่<strong>ให้คู่อิเล็กตรอน</strong> (Electron pair donor)</td>
+                <td>ครอบคลุมกว้างที่สุด เช่น ปฏิกิริยา BF<sub>3</sub> + NH<sub>3</sub></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap lang-en">
+          <table>
+            <thead>
+              <tr>
+                <th>Theory</th>
+                <th>Acid Definition</th>
+                <th>Base Definition</th>
+                <th>Scope / Limitation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arrhenius</strong></td>
+                <td>Ionizes in water to yield H<sup>+</sup> (H<sub>3</sub>O<sup>+</sup>)</td>
+                <td>Ionizes in water to yield OH<sup>-</sup></td>
+                <td>Limited to aqueous solutions; cannot explain NH<sub>3</sub> well</td>
+              </tr>
+              <tr>
+                <td><strong>Brønsted-Lowry</strong></td>
+                <td><strong>Proton (H<sup>+</sup>) donor</strong></td>
+                <td><strong>Proton (H<sup>+</sup>) acceptor</strong></td>
+                <td>Applies beyond water, but requires H<sup>+</sup> transfer</td>
+              </tr>
+              <tr>
+                <td><strong>Lewis</strong></td>
+                <td><strong>Electron pair acceptor</strong></td>
+                <td><strong>Electron pair donor</strong></td>
+                <td>Broadest scope (e.g., BF<sub>3</sub> + NH<sub>3</sub>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 10.2 -->
+      <article class="lesson-section" id="s10-2">
+        <h2><span class="sec-num">10.2</span> <span class="lang-th">คู่กรด-เบส (Conjugate Acid-Base Pairs)</span><span class="lang-en">Conjugate Acid-Base Pairs</span></h2>
+        <p class="lang-th">ตามทฤษฎีเบรินสเตด-ลาวรี เมื่อกรดให้โปรตอน (H<sup>+</sup>) จะกลายเป็น<strong>คู่เบส</strong> และเมื่อเบสรับโปรตอน (H<sup>+</sup>) จะกลายเป็น<strong>คู่กรด</strong> โดยคู่กรดและคู่เบสจะมีจำนวนโปรตอนต่างกันอยู่ 1 H<sup>+</sup> เสมอ</p>
+        <p class="lang-en">In Brønsted-Lowry reactions, an acid donates a proton (H<sup>+</sup>) to form its <strong>conjugate base</strong>, while a base accepts a proton to form its <strong>conjugate acid</strong>. Each conjugate pair differs by exactly one H<sup>+</sup>.</p>
+        <div class="formula-box">
+          CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COO<sup>-</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq)
+        </div>
+        <ul class="lang-th">
+          <li><strong>คู่กรด-เบสคู่ที่ 1:</strong> CH<sub>3</sub>COOH (กรด) / CH<sub>3</sub>COO<sup>-</sup> (คู่เบส)</li>
+          <li><strong>คู่กรด-เบสคู่ที่ 2:</strong> H<sub>3</sub>O<sup>+</sup> (คู่กรด) / H<sub>2</sub>O (เบส)</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Conjugate Pair 1:</strong> CH<sub>3</sub>COOH (Acid) / CH<sub>3</sub>COO<sup>-</sup> (Conjugate Base)</li>
+          <li><strong>Conjugate Pair 2:</strong> H<sub>3</sub>O<sup>+</sup> (Conjugate Acid) / H<sub>2</sub>O (Base)</li>
+        </ul>
+        <div class="note-box">
+          <span class="lang-th"><strong>สารแอมโฟเทอริก (Amphoteric):</strong> สารที่ทำหน้าที่ได้ทั้งกรดและเบส เช่น H<sub>2</sub>O, HCO<sub>3</sub><sup>-</sup>, H<sub>2</sub>PO<sub>4</sub><sup>-</sup></span>
+          <span class="lang-en"><strong>Amphoteric Species:</strong> Substances that can act as either an acid or a base, such as H<sub>2</sub>O, HCO<sub>3</sub><sup>-</sup>, and H<sub>2</sub>PO<sub>4</sub><sup>-</sup>.</span>
+        </div>
+      </article>
+
+      <!-- 10.3 -->
+      <article class="lesson-section" id="s10-3">
+        <h2><span class="sec-num">10.3</span> <span class="lang-th">การแตกตัวของกรด เบส และน้ำ</span><span class="lang-en">Ionization of Acids, Bases, and Water</span></h2>
+        <p class="lang-th"><strong>กรดแก่ / เบสแก่</strong> แตกตัวในน้ำได้ 100% (เช่น HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, HClO<sub>4</sub> และ NaOH, KOH, Ba(OH)<sub>2</sub>) ส่วน<strong>กรดอ่อน / เบสอ่อน</strong> แตกตัวได้เพียงบางส่วนและเกิดภาวะสมดุลเคมี</p>
+        <p class="lang-en"><strong>Strong acids and bases</strong> ionize 100% in water (e.g., HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, NaOH, KOH), whereas <strong>weak acids and bases</strong> partially ionize and reach dynamic equilibrium.</p>
+        <div class="formula-box">
+          K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>-</sup>] / [HA] &nbsp;&nbsp;|&nbsp;&nbsp;
+          K<sub>b</sub> = [BH<sup>+</sup>][OH<sup>-</sup>] / [B]
+        </div>
+        <div class="formula-box">
+          K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>-</sup>] = 1.0 × 10<sup>-14</sup> (25 °C) &nbsp;&nbsp;|&nbsp;&nbsp;
+          K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>
+        </div>
+        <p class="lang-th">สำหรับการคำนวณกรดอ่อนความเข้มข้น C<sub>a</sub> ที่แตกตัวน้อยมาก (C<sub>a</sub> / K<sub>a</sub> &ge; 1000) สามารถประมาณได้ว่า:</p>
+        <p class="lang-en">For a weak acid with initial concentration C<sub>a</sub> where C<sub>a</sub> / K<sub>a</sub> &ge; 1000:</p>
+        <div class="formula-box">
+          [H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> · C<sub>a</sub>) &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span class="lang-th">ร้อยละการแตกตัว</span><span class="lang-en">% Ionization</span> = ([H<sub>3</sub>O<sup>+</sup>] / C<sub>a</sub>) × 100%
+        </div>
+
+        <!-- IPST Activity 10.1 -->
+        <details class="lab-card" open>
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 10.1</span>
+              <span class="lang-th">กิจกรรม 10.1 ร้อยละการแตกตัวของกรดและเบส</span>
+              <span class="lang-en">Activity 10.1: Percent Ionization of Weak Acids &amp; Bases</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> คำนวณและเปรียบเทียบร้อยละการแตกตัวของกรดอ่อน/เบสอ่อนที่มีความเข้มข้นเท่ากันและต่างกัน</p>
+              <p><strong>กิจกรรม/วิธีดำเนินการ:</strong></p>
+              <ol>
+                <li>คำนวณร้อยละการแตกตัวของ CH<sub>3</sub>COOH (K<sub>a</sub> = 1.8 × 10<sup>-5</sup>) ที่ความเข้มข้น 0.10 M และ 0.010 M</li>
+                <li>เปรียบเทียบกับกรดฟอร์มิก HCOOH (K<sub>a</sub> = 1.8 × 10<sup>-4</sup>) ที่ความเข้มข้น 0.10 M เท่ากัน</li>
+              </ol>
+              <p><strong>ผลการวิเคราะห์/สรุป:</strong> ค่า K<sub>a</sub> คงที่ที่อุณหภูมิเดิม แต่<strong>เมื่อสารละลายเจือจางลง ร้อยละการแตกตัวจะเพิ่มขึ้น</strong> (0.10 M ≈ 1.34%, 0.010 M ≈ 4.24%) และที่ความเข้มข้นเท่ากัน กรดที่มี K<sub>a</sub> สูงกว่าจะแตกตัวได้มากกว่า</p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Calculate and compare percent ionization of weak acids/bases at equal and different concentrations.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Compute percent ionization of CH<sub>3</sub>COOH (K<sub>a</sub> = 1.8 × 10<sup>-5</sup>) at 0.10 M and 0.010 M.</li>
+                <li>Compare against HCOOH (K<sub>a</sub> = 1.8 × 10<sup>-4</sup>) at 0.10 M.</li>
+              </ol>
+              <p><strong>Conclusion:</strong> K<sub>a</sub> remains constant at constant temperature, whereas <strong>dilution increases percent ionization</strong> (0.10 M ≈ 1.34% vs 0.010 M ≈ 4.24%). At equal molarity, a larger K<sub>a</sub> gives higher percent ionization.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 10.4 -->
+      <article class="lesson-section" id="s10-4">
+        <h2><span class="sec-num">10.4</span> <span class="lang-th">สมบัติกรด-เบสของเกลือ (ปฏิกิริยาไฮโดรลิซิส)</span><span class="lang-en">Acid-Base Properties of Salts (Hydrolysis)</span></h2>
+        <p class="lang-th">เมื่อเกลือละลายน้ำ ไอออนที่ได้จากกรดอ่อนหรือเบสอ่อนจะทำปฏิกิริยากับน้ำ (ไฮโดรลิซิส) ทำให้สารละลายมีสมบัติเป็นกรดหรือเบสได้</p>
+        <p class="lang-en">When dissolved in water, ions derived from weak acids or weak bases react with water (hydrolysis), affecting the solution's pH.</p>
+        <div class="table-wrap lang-th">
+          <table>
+            <thead>
+              <tr>
+                <th>ชนิดของเกลือ</th>
+                <th>ตัวอย่างเกลือ</th>
+                <th>ไอออนที่เกิดไฮโดรลิซิส</th>
+                <th>สมบัติของสารละลาย</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>กรดแก่ + เบสแก่</td><td>NaCl, KNO<sub>3</sub></td><td>ไม่เกิดไฮโดรลิซิส</td><td>เป็นกลาง (pH = 7)</td></tr>
+              <tr><td>กรดแก่ + เบสอ่อน</td><td>NH<sub>4</sub>Cl, NH<sub>4</sub>NO<sub>3</sub></td><td>ไอออนบวก (NH<sub>4</sub><sup>+</sup>) ให้ H<sub>3</sub>O<sup>+</sup></td><td>เป็นกรด (pH &lt; 7)</td></tr>
+              <tr><td>กรดอ่อน + เบสแก่</td><td>CH<sub>3</sub>COONa, NaF</td><td>ไอออนลบ (CH<sub>3</sub>COO<sup>-</sup>) ให้ OH<sup>-</sup></td><td>เป็นเบส (pH &gt; 7)</td></tr>
+              <tr><td>กรดอ่อน + เบสอ่อน</td><td>CH<sub>3</sub>COONH<sub>4</sub></td><td>เกิดทั้งไอออนบวกและลบ</td><td>เทียบค่า K<sub>a</sub> กับ K<sub>b</sub></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap lang-en">
+          <table>
+            <thead>
+              <tr>
+                <th>Salt Origin</th>
+                <th>Examples</th>
+                <th>Hydrolyzing Ion</th>
+                <th>Solution Nature</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Strong Acid + Strong Base</td><td>NaCl, KNO<sub>3</sub></td><td>None</td><td>Neutral (pH = 7)</td></tr>
+              <tr><td>Strong Acid + Weak Base</td><td>NH<sub>4</sub>Cl, NH<sub>4</sub>NO<sub>3</sub></td><td>Cation (NH<sub>4</sub><sup>+</sup>) yields H<sub>3</sub>O<sup>+</sup></td><td>Acidic (pH &lt; 7)</td></tr>
+              <tr><td>Weak Acid + Strong Base</td><td>CH<sub>3</sub>COONa, NaF</td><td>Anion (CH<sub>3</sub>COO<sup>-</sup>) yields OH<sup>-</sup></td><td>Basic (pH &gt; 7)</td></tr>
+              <tr><td>Weak Acid + Weak Base</td><td>CH<sub>3</sub>COONH<sub>4</sub></td><td>Both cation &amp; anion</td><td>Compare K<sub>a</sub> vs K<sub>b</sub></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- IPST Activity 10.2 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 10.2</span>
+              <span class="lang-th">กิจกรรม 10.2 การทดลองสมบัติกรด-เบสของสารละลายเกลือ</span>
+              <span class="lang-en">Activity 10.2: Acid-Base Properties of Salt Solutions</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> ทดลองและระบุสมบัติกรด-เบสของสารละลายเกลือจากสีของอินดิเคเตอร์ พร้อมระบุไอออนที่เกิดไฮโดรลิซิส</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> สารละลาย 0.10 M ของ NaCl, NH<sub>4</sub>Cl, CH<sub>3</sub>COONa, Na<sub>2</sub>CO<sub>3</sub>, ยูนิเวอร์แซลอินดิเคเตอร์, หลอดทดลอง, หลอดหยด</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>เทสารละลายเกลือแต่ละชนิดลงในหลอดทดลองอย่างละ 2 mL</li>
+                <li>หยดยูนิเวอร์แซลอินดิเคเตอร์ 2 หยด เขย่าเบา ๆ เทียบสีกับแถบสีมาตรฐานและบันทึกค่า pH</li>
+              </ol>
+              <p><strong>ผลการทดลอง:</strong> NaCl สีเขียว (pH ≈ 7 เป็นกลาง), NH<sub>4</sub>Cl สีเหลืองส้ม (pH &lt; 7 เป็นกรดเพราะ NH<sub>4</sub><sup>+</sup>), CH<sub>3</sub>COONa และ Na<sub>2</sub>CO<sub>3</sub> สีน้ำเงิน-ม่วง (pH &gt; 7 เป็นเบสเพราะ CH<sub>3</sub>COO<sup>-</sup>, CO<sub>3</sub><sup>2-</sup>)</p>
+              <div class="lab-safety">⚠️ <strong>ความปลอดภัย:</strong> สวมแว่นตานิรภัยและล้างมือทุกครั้งหลังสัมผัสสารละลายเกลือ</div>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Determine the acid-base nature of salt solutions using universal indicator and identify hydrolyzing ions.</p>
+              <p><strong>Materials:</strong> 0.10 M solutions of NaCl, NH<sub>4</sub>Cl, CH<sub>3</sub>COONa, Na<sub>2</sub>CO<sub>3</sub>; universal indicator; test tubes; droppers.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Add 2 mL of each salt solution into separate labeled test tubes.</li>
+                <li>Add 2 drops of universal indicator, gently swirl, compare with the color chart, and record pH.</li>
+              </ol>
+              <p><strong>Expected Results:</strong> NaCl turns green (pH ≈ 7, neutral); NH<sub>4</sub>Cl turns yellow-orange (pH &lt; 7, acidic via NH<sub>4</sub><sup>+</sup>); CH<sub>3</sub>COONa &amp; Na<sub>2</sub>CO<sub>3</sub> turn blue-violet (pH &gt; 7, basic via anions).</p>
+              <div class="lab-safety">⚠️ <strong>Safety:</strong> Wear safety goggles and wash hands after handling salt solutions.</div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 10.5 -->
+      <article class="lesson-section" id="s10-5">
+        <h2><span class="sec-num">10.5</span> <span class="lang-th">pH ของสารละลายกรดและเบส</span><span class="lang-en">pH of Acid and Base Solutions</span></h2>
+        <p class="lang-th">ค่า pH เป็นมาตรวัดความเป็นกรด-เบสของสารละลาย ที่อุณหภูมิ 25 °C มีความสัมพันธ์ดังนี้</p>
+        <p class="lang-en">The pH scale measures acidity and basicity. At 25 °C:</p>
+        <div class="formula-box">
+          pH = -log[H<sub>3</sub>O<sup>+</sup>] &nbsp;&nbsp;|&nbsp;&nbsp;
+          pOH = -log[OH<sup>-</sup>] &nbsp;&nbsp;|&nbsp;&nbsp;
+          pH + pOH = 14
+        </div>
+        <div class="example-box lang-th">
+          <strong class="ex-title">ตัวอย่างโจทย์:</strong>
+          จงหาค่า pH ของสารละลาย HNO<sub>3</sub> เข้มข้น 0.001 mol/L ที่ 25 °C<br>
+          <strong>วิธีทำ:</strong> HNO<sub>3</sub> เป็นกรดแก่แตกตัว 100% → [H<sub>3</sub>O<sup>+</sup>] = 1 × 10<sup>-3</sup> M<br>
+          ดังนั้น pH = -log(10<sup>-3</sup>) = <strong>3.00</strong>
+        </div>
+        <div class="example-box lang-en">
+          <strong class="ex-title">Worked Example:</strong>
+          Find the pH of a 0.001 mol/L HNO<sub>3</sub> solution at 25 °C.<br>
+          <strong>Solution:</strong> HNO<sub>3</sub> is a strong acid (100% ionized) → [H<sub>3</sub>O<sup>+</sup>] = 1 × 10<sup>-3</sup> M.<br>
+          Therefore, pH = -log(10<sup>-3</sup>) = <strong>3.00</strong>.
+        </div>
+        <p class="lang-th"><strong>อินดิเคเตอร์ (Indicator)</strong> เป็นกรดอ่อนหรือเบสอ่อนอินทรีย์ที่เปลี่ยนสีเมื่อค่า pH เปลี่ยนแปลง เช่น เมทิลออเรนจ์ (3.1–4.4), บรอมอไทมอลบลู (6.0–7.6), ฟีนอล์ฟทาลีน (8.3–10.0) สามารถลองเลื่อนดูสีได้ในหน้า <a href="tools.html#ph-scale">เครื่องมือจำลอง pH</a></p>
+        <p class="lang-en"><strong>Acid-base indicators</strong> are weak organic acids/bases that change color over specific pH ranges, such as methyl orange (3.1–4.4), bromothymol blue (6.0–7.6), and phenolphthalein (8.3–10.0). Try the <a href="tools.html#ph-scale">Interactive pH Simulator</a>.</p>
+      </article>
+
+      <!-- 10.6 -->
+      <article class="lesson-section" id="s10-6">
+        <h2><span class="sec-num">10.6</span> <span class="lang-th">ปฏิกิริยาเคมีระหว่างกรดและเบส</span><span class="lang-en">Acid-Base Reactions</span></h2>
+        <p class="lang-th">ปฏิกิริยาระหว่างกรดกับเบสเรียกว่า <strong>ปฏิกิริยาสะเทิน (Neutralization)</strong> โดยทั่วไปจะได้เกลือและน้ำเป็นผลิตภัณฑ์</p>
+        <p class="lang-en">A reaction between an acid and a base is called <strong>neutralization</strong>, typically producing a salt and water.</p>
+        <div class="formula-box">
+          HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)
+        </div>
+        <p>
+          <span class="lang-th">สมการไอออนิกสุทธิของกรดแก่ทำปฏิกิริยากับเบสแก่คือ:</span>
+          <span class="lang-en">Net ionic equation for a strong acid and strong base:</span>
+          <strong>H<sub>3</sub>O<sup>+</sup>(aq) + OH<sup>-</sup>(aq) → 2H<sub>2</sub>O(l)</strong>
+        </p>
+      </article>
+
+      <!-- 10.7 -->
+      <article class="lesson-section" id="s10-7">
+        <h2><span class="sec-num">10.7</span> <span class="lang-th">การไทเทรตกรด-เบส (Acid-Base Titration)</span><span class="lang-en">Acid-Base Titration</span></h2>
+        <p class="lang-th">การไทเทรตคือการวิเคราะห์หาความเข้มข้นของสารละลายตัวอย่าง (Analyte) โดยทำปฏิกิริยาพอดีกับสารละลายมาตรฐาน (Titrant) ที่ทราบความเข้มข้นแน่นอน</p>
+        <p class="lang-en">Titration determines an unknown concentration (analyte) by reacting it completely with a standard solution (titrant) of known concentration.</p>
+        <ul class="lang-th">
+          <li><strong>จุดสมมูล (Equivalence Point):</strong> จุดที่จำนวนโมลของ H<sub>3</sub>O<sup>+</sup> จากกรดทำปฏิกิริยาพอดีกับ OH<sup>-</sup> จากเบส</li>
+          <li><strong>จุดยุติ (End Point):</strong> จุดที่อินดิเคเตอร์เปลี่ยนสี ควรเลือกอินดิเคเตอร์ที่มีช่วง pH เปลี่ยนสีครอบคลุมจุดสมมูล</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Equivalence Point:</strong> The stoichiometric point where moles of H<sub>3</sub>O<sup>+</sup> equal moles of OH<sup>-</sup>.</li>
+          <li><strong>End Point:</strong> The point where the indicator changes color; choose an indicator whose transition range matches the equivalence pH.</li>
+        </ul>
+        <div class="formula-box">
+          a · C<sub>a</sub> · V<sub>a</sub> = b · C<sub>b</sub> · V<sub>b</sub>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 540 240" width="520" height="230" role="img" aria-label="Strong acid - strong base titration curve">
+            <rect x="0" y="0" width="540" height="240" fill="transparent"/>
+            <line x1="65" y1="200" x2="495" y2="200" stroke="#64748b" stroke-width="2"/>
+            <line x1="65" y1="25" x2="65" y2="200" stroke="#64748b" stroke-width="2"/>
+            <line x1="65" y1="112" x2="490" y2="112" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="1.5"/>
+            <line x1="275" y1="112" x2="275" y2="200" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="1.5"/>
+            <path d="M 70 185 C 150 182, 245 176, 265 155 C 272 135, 275 112, 278 88 C 285 60, 305 45, 480 38"
+                  fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="275" cy="112" r="6" fill="#ef4444"/>
+            <text x="20" y="34" fill="#64748b" font-size="13" font-family="Prompt, sans-serif">pH 14</text>
+            <text x="24" y="116" fill="#64748b" font-size="13" font-family="Prompt, sans-serif">pH 7</text>
+            <text x="28" y="198" fill="#64748b" font-size="13" font-family="Prompt, sans-serif">pH 0</text>
+            <text x="220" y="226" fill="#64748b" font-size="13" font-family="Prompt, sans-serif">Volume of Base (mL)</text>
+            <text x="288" y="108" fill="#ef4444" font-size="13" font-weight="bold" font-family="Prompt, sans-serif">Equivalence (pH = 7)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span class="lang-th">แผนภาพกราฟการไทเทรตระหว่างกรดแก่กับเบสแก่ แสดงการเปลี่ยนแปลง pH อย่างรวดเร็วบริเวณจุดสมมูล</span>
+            <span class="lang-en">Strong acid–strong base titration curve showing a sharp pH jump at the equivalence point (pH = 7).</span>
+          </div>
+        </div>
+
+        <!-- IPST Activity 10.3 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 10.3</span>
+              <span class="lang-th">กิจกรรม 10.3 การทดลองการไทเทรตกรด-เบสโดยใช้อินดิเคเตอร์</span>
+              <span class="lang-en">Activity 10.3: Acid-Base Titration Using Indicators</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> เปรียบเทียบจุดยุติของการไทเทรตเมื่อใช้อินดิเคเตอร์ต่างชนิด และเลือกอินดิเคเตอร์ให้เหมาะสมกับจุดสมมูล</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> สารละลาย HCl 0.10 M, NaOH 0.10 M, อินดิเคเตอร์ (เมทิลเรด, โบรโมไทมอลบลู, ฟีนอล์ฟทาลีน), บิวเรตต์, ปิเปตต์ 10 mL, ขวดรูปกรวย</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>ปิเปตต์ HCl 10.00 mL ใส่ขวดรูปกรวย 3 ใบ หยดอินดิเคเตอร์ต่างชนิดกันใบละ 2–3 หยด</li>
+                <li>ไทเทรตด้วย NaOH 0.10 M จากบิวเรตต์จนอินดิเคเตอร์เปลี่ยนสีถาวร บันทึกปริมาตร NaOH ที่ใช้</li>
+              </ol>
+              <p><strong>สรุปผล:</strong> สำหรับกรดแก่-เบสแก่ ปริมาตรที่จุดยุติของทั้ง 3 อินดิเคเตอร์ใกล้เคียงกัน (≈ 10.00 mL) เพราะกราฟไทเทรตชันมากช่วง pH 4–10 แต่หากเป็นกรดอ่อน-เบสแก่ ต้องเลือกฟีนอล์ฟทาลีน (ช่วง pH 8.3–10.0)</p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Compare titration endpoints across different indicators and select the most suitable indicator for a given equivalence point.</p>
+              <p><strong>Materials:</strong> 0.10 M HCl, 0.10 M NaOH, methyl red, bromothymol blue, phenolphthalein, burette, 10 mL pipette, Erlenmeyer flasks.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Pipette 10.00 mL of HCl into 3 flasks and add 2–3 drops of a different indicator to each.</li>
+                <li>Titrate with 0.10 M NaOH until a persistent color change occurs and record the volume used.</li>
+              </ol>
+              <p><strong>Conclusion:</strong> For strong acid–strong base titrations, all three indicators give nearly identical endpoints (~10.00 mL) due to the steep pH jump (pH 4–10). Weak acid–strong base titrations require phenolphthalein (pH 8.3–10.0).</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- IPST Activity 10.4 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 10.4</span>
+              <span class="lang-th">กิจกรรม 10.4 การหาความเข้มข้นของสารละลายจากการไทเทรต</span>
+              <span class="lang-en">Activity 10.4: Determining Unknown Concentration by Titration</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> ทดลองและคำนวณหาความเข้มข้นของสารละลายกรดตัวอย่าง (HCl) ด้วยสารละลายมาตรฐาน NaOH 0.10 mol/L</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>ปิเปตต์สารละลายกรดตัวอย่าง 10.00 mL ใส่ขวดรูปกรวย เติมฟีนอล์ฟทาลีน 2–3 หยด</li>
+                <li>ไทเทรตด้วย NaOH 0.10 M ทำซ้ำ 3 ครั้งเพื่อหาปริมาตรเฉลี่ย (V<sub>b</sub>) ที่สารละลายเปลี่ยนเป็นสีชมพูอ่อนคงที่</li>
+                <li>คำนวณหาความเข้มข้นกรดจากสูตร C<sub>a</sub>V<sub>a</sub> = C<sub>b</sub>V<sub>b</sub></li>
+              </ol>
+              <div class="lab-safety">⚠️ <strong>ความปลอดภัย:</strong> ระวังสารละลาย HCl และ NaOH กระเด็นเข้าตาหรือผิวหนัง หากสัมผัสให้ล้างด้วยน้ำสะอาดทันที</div>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Experimentally determine the molarity of an unknown HCl sample using standard 0.10 mol/L NaOH.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Pipette 10.00 mL of unknown HCl into a flask and add 2–3 drops of phenolphthalein.</li>
+                <li>Titrate in triplicate with 0.10 M NaOH until a faint pink color persists for 30 s; compute average V<sub>b</sub>.</li>
+                <li>Calculate unknown acid concentration using C<sub>a</sub>V<sub>a</sub> = C<sub>b</sub>V<sub>b</sub>.</li>
+              </ol>
+              <div class="lab-safety">⚠️ <strong>Safety:</strong> Avoid skin/eye contact with HCl and NaOH; rinse immediately with plenty of water if splashed.</div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 10.8 -->
+      <article class="lesson-section" id="s10-8">
+        <h2><span class="sec-num">10.8</span> <span class="lang-th">สารละลายบัฟเฟอร์ (Buffer Solutions)</span><span class="lang-en">Buffer Solutions</span></h2>
+        <p class="lang-th">สารละลายที่สามารถ<strong>ควบคุมค่า pH ให้เปลี่ยนแปลงน้อยมาก</strong>เมื่อเติมกรดแก่หรือเบสแก่ลงไปเล็กน้อย แบ่งเป็น 2 ประเภท:</p>
+        <p class="lang-en">Buffer solutions <strong>resist significant changes in pH</strong> when small amounts of strong acid or base are added:</p>
+        <ul class="lang-th">
+          <li><strong>บัฟเฟอร์กรด:</strong> กรดอ่อน + เกลือของกรดอ่อน เช่น CH<sub>3</sub>COOH / CH<sub>3</sub>COONa</li>
+          <li><strong>บัฟเฟอร์เบส:</strong> เบสอ่อน + เกลือของเบสอ่อน เช่น NH<sub>3</sub> / NH<sub>4</sub>Cl</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Acidic Buffer:</strong> Weak acid + its conjugate base salt (e.g., CH<sub>3</sub>COOH / CH<sub>3</sub>COONa)</li>
+          <li><strong>Basic Buffer:</strong> Weak base + its conjugate acid salt (e.g., NH<sub>3</sub> / NH<sub>4</sub>Cl)</li>
+        </ul>
+        <div class="formula-box">
+          Henderson–Hasselbalch: &nbsp; pH = pK<sub>a</sub> + log([A<sup>-</sup>] / [HA])
+        </div>
+
+        <!-- IPST Activity 10.5 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 10.5</span>
+              <span class="lang-th">กิจกรรม 10.5 การเปลี่ยนแปลง pH ของน้ำและสารละลายบัฟเฟอร์</span>
+              <span class="lang-en">Activity 10.5: pH Changes in Water vs. Buffer Solutions</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> เปรียบเทียบการเปลี่ยนแปลงค่า pH ของน้ำกลั่นกับสารละลายผสม CH<sub>3</sub>COOH / CH<sub>3</sub>COONa เมื่อเติมกรดแก่หรือเบสแก่เล็กน้อย</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> น้ำกลั่น, CH<sub>3</sub>COOH 0.10 M, CH<sub>3</sub>COONa 0.10 M, HCl 0.10 M, NaOH 0.10 M, ยูนิเวอร์แซลอินดิเคเตอร์, หลอดทดลอง 6 หลอด</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>เตรียมน้ำกลั่น 2 หลอด (หลอดละ 4 mL) และสารละลายผสม CH<sub>3</sub>COOH 2 mL + CH<sub>3</sub>COONa 2 mL จำนวน 2 หลอด หยดยูนิเวอร์แซลอินดิเคเตอร์ 2 หยดทุกหลอด</li>
+                <li>หยด HCl 0.10 M จำนวน 5 หยดลงในหลอดน้ำกลั่นและหลอดสารละลายผสมอย่างละ 1 หลอด และทำเช่นเดียวกันด้วย NaOH 0.10 M ในอีกคู่หนึ่ง</li>
+              </ol>
+              <p><strong>ผลการทดลอง:</strong> น้ำกลั่นเปลี่ยนสีและค่า pH อย่างรุนแรง (แดงเมื่อเติม HCl / ม่วงเมื่อเติม NaOH) ขณะที่สารละลายผสม CH<sub>3</sub>COOH/CH<sub>3</sub>COONa มีสีและค่า pH แทบไม่เปลี่ยนแปลง แสดงสมบัติการเป็น<strong>สารละลายบัฟเฟอร์</strong></p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Compare pH changes in distilled water versus a CH<sub>3</sub>COOH / CH<sub>3</sub>COONa mixture when adding small amounts of strong acid or base.</p>
+              <p><strong>Materials:</strong> Distilled water, 0.10 M CH<sub>3</sub>COOH, 0.10 M CH<sub>3</sub>COONa, 0.10 M HCl, 0.10 M NaOH, universal indicator, test tubes.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Prepare 2 tubes of distilled water (4 mL each) and 2 tubes of mixed 2 mL CH<sub>3</sub>COOH + 2 mL CH<sub>3</sub>COONa; add 2 drops of universal indicator to all tubes.</li>
+                <li>Add 5 drops of 0.10 M HCl to one water tube and one buffer tube; repeat with 5 drops of 0.10 M NaOH on the second pair.</li>
+              </ol>
+              <p><strong>Expected Results:</strong> Distilled water shifts drastically (red with HCl, violet with NaOH), while the CH<sub>3</sub>COOH/CH<sub>3</sub>COONa mixture barely changes color, demonstrating <strong>buffer action</strong>.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 10.9 -->
+      <article class="lesson-section" id="s10-9">
+        <h2><span class="sec-num">10.9</span> <span class="lang-th">การประยุกต์ใช้ความรู้เกี่ยวกับกรด-เบส</span><span class="lang-en">Real-World Applications</span></h2>
+        <ul class="lang-th">
+          <li><strong>ในร่างกายมนุษย์:</strong> ระบบบัฟเฟอร์ H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>-</sup> ช่วยควบคุมค่า pH ของเลือดให้อยู่ในช่วง 7.35–7.45</li>
+          <li><strong>ด้านการเกษตร:</strong> การปรับปรุงดินเปรี้ยวด้วยปูนขาว (CaO) หรือหินปูนบด (CaCO<sub>3</sub>)</li>
+          <li><strong>ด้านอุตสาหกรรมและชีวิตประจำวัน:</strong> ยาลดกรด (Al(OH)<sub>3</sub>, Mg(OH)<sub>2</sub>), การบำบัดน้ำเสียก่อนปล่อยสู่แหล่งน้ำธรรมชาติ</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Human Biology:</strong> The H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>-</sup> buffer maintains blood pH tightly between 7.35 and 7.45.</li>
+          <li><strong>Agriculture:</strong> Treating acidic soils with lime (CaO) or powdered limestone (CaCO<sub>3</sub>).</li>
+          <li><strong>Daily Life &amp; Industry:</strong> Antacids (Al(OH)<sub>3</sub>, Mg(OH)<sub>2</sub>) and neutralizing industrial wastewater before discharge.</li>
+        </ul>
+        <div class="btn-group" style="margin-top:1.4rem;">
+          <a class="btn btn-primary" href="chapter11.html">
+            <span class="lang-th">เรียนต่อบทที่ 11 เคมีไฟฟ้า →</span>
+            <span class="lang-en">Next: Chapter 11 Electrochemistry →</span>
+          </a>
+          <a class="btn btn-outline" href="quiz.html">
+            <span class="lang-th">ทำแบบทดสอบบทที่ 10</span>
+            <span class="lang-en">Take Chapter 10 Quiz</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Chapter 10 Educational Videos -->
+      <article class="lesson-section" id="s10-videos">
+        <h2><span class="sec-num">🎬</span> <span class="lang-th">วิดีโอประกอบการเรียน บทที่ 10 (Project 14 สสวท.)</span><span class="lang-en">Chapter 10 Video Lessons (IPST Project 14)</span></h2>
+        <p class="lang-th">คลิกเล่นวิดีโอทบทวนเนื้อหาบทที่ 10 เรื่องกรด-เบส หรือกดเปิดรับชมเต็มจอผ่าน YouTube</p>
+        <p class="lang-en">Play these official IPST Project 14 video lessons on Acids &amp; Bases directly or open them on YouTube.</p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/59OqOuHk_kQ" title="คู่กรด-เบส - Proj14" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3><span class="lang-th">10.2 คู่กรด-เบส</span><span class="lang-en">10.2 Conjugate Acid-Base Pairs</span></h3>
+              <p><span class="lang-th">การระบุคู่กรดและคู่เบสตามทฤษฎีเบรินสเตด-ลาวรี</span><span class="lang-en">Identifying conjugate acid-base pairs via Brønsted-Lowry theory.</span></p>
+              <a class="video-ext-link" href="https://www.youtube.com/watch?v=59OqOuHk_kQ" target="_blank" rel="noopener noreferrer"><span class="lang-th">▶️ เปิดดูบน YouTube</span><span class="lang-en">▶️ Watch on YouTube</span></a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/o8nfNPiUj4w" title="pH ของสารละลายกรดและเบส - Proj14" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3><span class="lang-th">10.5 pH ของสารละลายกรดและเบส</span><span class="lang-en">10.5 pH of Acid &amp; Base Solutions</span></h3>
+              <p><span class="lang-th">ความสัมพันธ์และการคำนวณค่า pH และ pOH</span><span class="lang-en">Calculating pH, pOH, and ion concentrations at 25 °C.</span></p>
+              <a class="video-ext-link" href="https://www.youtube.com/watch?v=o8nfNPiUj4w" target="_blank" rel="noopener noreferrer"><span class="lang-th">▶️ เปิดดูบน YouTube</span><span class="lang-en">▶️ Watch on YouTube</span></a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/G063I66TZMA" title="การไทเทรตกรด-เบส ตอนที่ 1 - Proj14" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3><span class="lang-th">10.7 การไทเทรตกรด-เบส (ตอนที่ 1)</span><span class="lang-en">10.7 Acid-Base Titration (Part 1)</span></h3>
+              <p><span class="lang-th">หลักการไทเทรต จุดสมมูล จุดยุติ และการเลือกอินดิเคเตอร์</span><span class="lang-en">Titration technique, equivalence point, and indicator choice.</span></p>
+              <a class="video-ext-link" href="https://www.youtube.com/watch?v=G063I66TZMA" target="_blank" rel="noopener noreferrer"><span class="lang-th">▶️ เปิดดูบน YouTube</span><span class="lang-en">▶️ Watch on YouTube</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — บทที่ 10 กรด-เบส</span>
+        <span class="lang-en"><strong>Chemistry Volume 4</strong> — Chapter 10: Acids &amp; Bases</span>
+      </div>
+      <div>
+        <a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a> &nbsp;•&nbsp;
+        <a href="chapter11.html"><span class="lang-th">บทที่ 11</span><span class="lang-en">Ch.11</span></a> &nbsp;•&nbsp;
+        <a href="tools.html"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Tools</span></a> &nbsp;•&nbsp;
+        <a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

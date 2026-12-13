@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบท้ายบท | เคมี เล่ม 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-th="แบบทดสอบท้ายบท | เคมี เล่ม 4" data-title-en="Review Quiz | Chemistry Vol. 4">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">Ch4</span>
+        <span class="lang-th">เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry 4</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a></li>
+        <li><a href="chapter10.html"><span class="lang-th">บทที่ 10 กรด-เบส</span><span class="lang-en">Ch.10 Acids &amp; Bases</span></a></li>
+        <li><a href="chapter11.html"><span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span><span class="lang-en">Ch.11 Electrochemistry</span></a></li>
+        <li><a href="lesson-plan.html"><span class="lang-th">แผนการสอน 6E+BCG</span><span class="lang-en">6E+BCG Plan</span></a></li>
+        <li><a href="tools.html"><span class="lang-th">เครื่องมือ &amp; สูตร</span><span class="lang-en">Tools &amp; Formulas</span></a></li>
+        <li><a href="quiz.html" class="active"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">🌐 EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดกลางวัน/กลางคืน">🌙 กลางคืน</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <span class="chapter-tag tag-ch11">
+        <span class="lang-th">Interactive Quiz • 16 ข้อ</span>
+        <span class="lang-en">Interactive Quiz • 16 Questions</span>
+      </span>
+      <h1>
+        <span class="lang-th">แบบทดสอบทบทวน เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry Vol. 4 Review Quiz</span>
+      </h1>
+      <p>
+        <span class="lang-th">คลิกเลือกคำตอบที่ถูกต้องที่สุด ระบบจะตรวจคะแนนและแสดงคำอธิบายเฉลยให้ทันที</span>
+        <span class="lang-en">Select the best answer for each question to receive instant scoring and detailed explanations.</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="container section">
+    <!-- Filter & Score Banner -->
+    <div class="filter-pills">
+      <button type="button" class="pill active" data-quiz-filter="all">
+        <span class="lang-th">รวมทั้งหมด (16 ข้อ)</span>
+        <span class="lang-en">All Questions (16)</span>
+      </button>
+      <button type="button" class="pill" data-quiz-filter="ch10">
+        <span class="lang-th">เฉพาะบทที่ 10 กรด-เบส (8 ข้อ)</span>
+        <span class="lang-en">Ch.10 Acids &amp; Bases (8)</span>
+      </button>
+      <button type="button" class="pill" data-quiz-filter="ch11">
+        <span class="lang-th">เฉพาะบทที่ 11 เคมีไฟฟ้า (8 ข้อ)</span>
+        <span class="lang-en">Ch.11 Electrochemistry (8)</span>
+      </button>
+    </div>
+
+    <div class="score-banner">
+      <div>
+        <div style="font-size:0.9rem;color:var(--text-muted);" id="quizProgress">ทำไปแล้ว 0 จาก 16 ข้อ</div>
+        <div style="font-family:'Prompt',sans-serif;font-size:1.45rem;font-weight:700;">
+          <span class="lang-th">คะแนนของคุณ:</span>
+          <span class="lang-en">Your Score:</span>
+          <span id="quizScore" style="color:var(--primary-dark);">0 / 16</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline" id="quizResetBtn">
+        <span class="lang-th">เริ่มทำใหม่อีกครั้ง</span>
+        <span class="lang-en">Reset Quiz</span>
+      </button>
+    </div>
+
+    <!-- Quiz Questions Injected by js/main.js -->
+    <div id="quizContainer"></div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — แบบทดสอบท้ายบท</span>
+        <span class="lang-en"><strong>Chemistry Volume 4</strong> — Chapter Review Quiz</span>
+      </div>
+      <div>
+        <a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a> &nbsp;•&nbsp;
+        <a href="chapter10.html"><span class="lang-th">บทที่ 10</span><span class="lang-en">Ch.10</span></a> &nbsp;•&nbsp;
+        <a href="chapter11.html"><span class="lang-th">บทที่ 11</span><span class="lang-en">Ch.11</span></a> &nbsp;•&nbsp;
+        <a href="tools.html"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Tools</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 11 เคมีไฟฟ้า | เคมี เล่ม 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title-th="บทที่ 11 เคมีไฟฟ้า | เคมี เล่ม 4" data-title-en="Chapter 11: Electrochemistry | Chemistry Vol. 4">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">Ch4</span>
+        <span class="lang-th">เคมี เล่ม 4</span>
+        <span class="lang-en">Chemistry 4</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a></li>
+        <li><a href="chapter10.html"><span class="lang-th">บทที่ 10 กรด-เบส</span><span class="lang-en">Ch.10 Acids &amp; Bases</span></a></li>
+        <li><a href="chapter11.html" class="active"><span class="lang-th">บทที่ 11 เคมีไฟฟ้า</span><span class="lang-en">Ch.11 Electrochemistry</span></a></li>
+        <li><a href="lesson-plan.html"><span class="lang-th">แผนการสอน 6E+BCG</span><span class="lang-en">6E+BCG Plan</span></a></li>
+        <li><a href="tools.html"><span class="lang-th">เครื่องมือ &amp; สูตร</span><span class="lang-en">Tools &amp; Formulas</span></a></li>
+        <li><a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">🌐 EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดกลางวัน/กลางคืน">🌙 กลางคืน</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <span class="chapter-tag tag-ch11"><span class="lang-th">บทที่ 11 • เคมี เล่ม 4</span><span class="lang-en">Chapter 11 • Chemistry Vol. 4</span></span>
+      <h1><span class="lang-th">เคมีไฟฟ้า (Electrochemistry)</span><span class="lang-en">Electrochemistry</span></h1>
+      <p>
+        <span class="lang-th">ศึกษาเลขออกซิเดชัน ปฏิกิริยารีดอกซ์ การดุลสมการ เซลล์กัลวานิก เซลล์อิเล็กโทรลิติก และเทคโนโลยีพลังงานสะอาด</span>
+        <span class="lang-en">Study oxidation numbers, redox reactions, equation balancing, galvanic &amp; electrolytic cells, and clean energy technologies.</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="container lesson-layout">
+    <!-- Sidebar TOC -->
+    <aside class="toc" aria-label="Chapter 11 Table of Contents">
+      <h3><span class="lang-th">สารบัญบทที่ 11</span><span class="lang-en">Chapter 11 Contents</span></h3>
+      <ul>
+        <li><a href="#s11-1"><span class="lang-th">11.1 เลขออกซิเดชันและรีดอกซ์</span><span class="lang-en">11.1 Oxidation &amp; Redox</span></a></li>
+        <li><a href="#s11-2"><span class="lang-th">11.2 การดุลสมการรีดอกซ์</span><span class="lang-en">11.2 Balancing Redox</span></a></li>
+        <li><a href="#s11-3"><span class="lang-th">11.3 เซลล์เคมีไฟฟ้า &amp; ค่า E°</span><span class="lang-en">11.3 Electrochemical Cells</span></a></li>
+        <li><a href="#s11-4"><span class="lang-th">11.4 ประโยชน์ของเซลล์เคมีไฟฟ้า</span><span class="lang-en">11.4 Applications</span></a></li>
+        <li><a href="#s11-5"><span class="lang-th">11.5 เทคโนโลยีเคมีไฟฟ้า</span><span class="lang-en">11.5 Modern Technology</span></a></li>
+        <li><a href="#s11-videos"><span class="lang-th">🎬 วิดีโอบทที่ 11 (สสวท.)</span><span class="lang-en">🎬 Ch.11 Videos (IPST)</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Lesson Content -->
+    <div class="lesson-content">
+      <figure class="lesson-figure">
+        <img src="images/ch11-electrochemistry.jpg" alt="Galvanic Cell Zn-Cu Illustration" loading="eager">
+        <figcaption>
+          <span class="lang-th">ภาพประกอบบทที่ 11: เซลล์กัลวานิก (Zn–Cu) เชื่อมด้วยสะพานเกลือและโวลต์มิเตอร์ แสดงการถ่ายโอนอิเล็กตรอนผ่านวงจรภายนอก</span>
+          <span class="lang-en">Chapter 11 Illustration: A Zn–Cu galvanic cell connected by a salt bridge and voltmeter showing external electron flow.</span>
+        </figcaption>
+      </figure>
+      <!-- 11.1 -->
+      <article class="lesson-section" id="s11-1">
+        <h2><span class="sec-num">11.1</span> <span class="lang-th">เลขออกซิเดชันและปฏิกิริยารีดอกซ์</span><span class="lang-en">Oxidation Numbers &amp; Redox Reactions</span></h2>
+        <p class="lang-th"><strong>ปฏิกิริยารีดอกซ์ (Redox Reaction)</strong> คือปฏิกิริยาเคมีที่มีการถ่ายโอนอิเล็กตรอน ส่งผลให้เลขออกซิเดชันของธาตุเกิดการเปลี่ยนแปลง</p>
+        <p class="lang-en">A <strong>redox reaction</strong> involves the transfer of electrons between species, resulting in a change in oxidation numbers.</p>
+        <ul class="lang-th">
+          <li><strong>ปฏิกิริยาออกซิเดชัน (Oxidation):</strong> การ<em>ให้อิเล็กตรอน</em> เลขออกซิเดชัน<strong>เพิ่มขึ้น</strong> สารที่เกิดออกซิเดชันเรียกว่า <strong>ตัวรีดิวซ์ (Reducing Agent)</strong></li>
+          <li><strong>ปฏิกิริยารีดักชัน (Reduction):</strong> การ<em>รับอิเล็กตรอน</em> เลขออกซิเดชัน<strong>ลดลง</strong> สารที่เกิดรีดักชันเรียกว่า <strong>ตัวออกซิไดส์ (Oxidizing Agent)</strong></li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Oxidation:</strong> <em>Loss of electrons</em>; oxidation number <strong>increases</strong>. The oxidized substance is the <strong>reducing agent</strong>.</li>
+          <li><strong>Reduction:</strong> <em>Gain of electrons</em>; oxidation number <strong>decreases</strong>. The reduced substance is the <strong>oxidizing agent</strong>.</li>
+        </ul>
+        <div class="note-box">
+          <span class="lang-th"><strong>หลักจำเร็ว:</strong> “<strong>จ่าย-เพิ่ม-รีดิวซ์</strong>” (ออกซิเดชัน: จ่าย e<sup>-</sup>, เลขออกซิเดชันเพิ่ม, เป็นตัวรีดิวซ์) และ “<strong>รับ-ลด-ออกซิไดส์</strong>” (รีดักชัน: รับ e<sup>-</sup>, เลขออกซิเดชันลด, เป็นตัวออกซิไดส์)</span>
+          <span class="lang-en"><strong>Memory Tip (OIL RIG):</strong> <strong>O</strong>xidation <strong>I</strong>s <strong>L</strong>oss of electrons (reducing agent); <strong>R</strong>eduction <strong>I</strong>s <strong>G</strong>ain of electrons (oxidizing agent).</span>
+        </div>
+        <div class="example-box lang-th">
+          <strong class="ex-title">หลักการหาเลขออกซิเดชันที่พบบ่อย:</strong>
+          1) ธาตุอิสระทุกชนิด = 0 (เช่น Na, O<sub>2</sub>, Cl<sub>2</sub>)<br>
+          2) ธาตุหมู่ 1A = +1, หมู่ 2A = +2, ฟลูออรีน (F) = -1 เสมอในสารประกอบ<br>
+          3) ไฮโดรเจน (H) ส่วนใหญ่ = +1 (ยกเว้นไฮไดรด์ของโลหะ เช่น NaH เป็น -1)<br>
+          4) ออกซิเจน (O) ส่วนใหญ่ = -2 (ยกเว้นเพอร์ออกไซด์ H<sub>2</sub>O<sub>2</sub> เป็น -1)<br>
+          5) ผลรวมเลขออกซิเดชันในสารประกอบเป็นกลาง = 0 และในไอออน = ประจุของไอออนนั้น
+        </div>
+        <div class="example-box lang-en">
+          <strong class="ex-title">Key Oxidation Number Rules:</strong>
+          1) Free elements = 0 (e.g., Na, O<sub>2</sub>, Cl<sub>2</sub>).<br>
+          2) Group 1A = +1, Group 2A = +2, Fluorine (F) = -1 in all compounds.<br>
+          3) Hydrogen (H) is usually +1 (-1 in metal hydrides like NaH).<br>
+          4) Oxygen (O) is usually -2 (-1 in peroxides like H<sub>2</sub>O<sub>2</sub>).<br>
+          5) The sum of oxidation numbers equals 0 for neutral molecules or the ionic charge for ions.
+        </div>
+
+        <!-- IPST Activity 11.1 -->
+        <details class="lab-card" open>
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 11.1</span>
+              <span class="lang-th">กิจกรรม 11.1 ปฏิกิริยารีดอกซ์ระหว่างโลหะกับไอออนของโลหะ</span>
+              <span class="lang-en">Activity 11.1: Redox Reactions Between Metals and Metal Ions</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> สังเกตและอธิบายการถ่ายโอนอิเล็กตรอนในปฏิกิริยารีดอกซ์ระหว่างโลหะกับสารละลายไอออนของโลหะ</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> แผ่นสังกะสี (Zn), แผ่นทองแดง (Cu), สารละลาย CuSO<sub>4</sub> 0.1 M, สารละลาย ZnSO<sub>4</sub> 0.1 M, บีกเกอร์ขนาดเล็ก, กระดาษทราย</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>ขัดผิวแผ่น Zn และ Cu ให้สะอาดด้วยกระดาษทราย</li>
+                <li>จุ่มแผ่น Zn ลงในสารละลาย CuSO<sub>4</sub> และจุ่มแผ่น Cu ลงในสารละลาย ZnSO<sub>4</sub> ทิ้งไว้ 10 นาทีแล้วสังเกตการเปลี่ยนแปลง</li>
+              </ol>
+              <p><strong>ผลการทดลอง:</strong> แผ่น Zn ใน CuSO<sub>4</sub> เกิดตะกอนสีน้ำตาลแดงของ Cu เกาะผิวและสีฟ้าของสารละลายจางลง (Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu) ส่วนแผ่น Cu ใน ZnSO<sub>4</sub> <strong>ไม่เกิดปฏิกิริยา</strong></p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Observe and explain electron transfer in redox reactions between solid metals and aqueous metal ions.</p>
+              <p><strong>Materials:</strong> Zn strip, Cu strip, 0.1 M CuSO<sub>4</sub>, 0.1 M ZnSO<sub>4</sub>, small beakers, sandpaper.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Polish both Zn and Cu strips with sandpaper to remove surface oxides.</li>
+                <li>Immerse Zn in CuSO<sub>4</sub> and Cu in ZnSO<sub>4</sub> for 10 minutes and observe changes.</li>
+              </ol>
+              <p><strong>Expected Results:</strong> Reddish-brown Cu deposits on the Zn strip as the blue CuSO<sub>4</sub> fades (Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu), whereas Cu in ZnSO<sub>4</sub> shows <strong>no reaction</strong>.</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- IPST Activity 11.2 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 11.2</span>
+              <span class="lang-th">กิจกรรม 11.2 เปรียบเทียบความสามารถในการเป็นตัวรีดิวซ์และตัวออกซิไดส์</span>
+              <span class="lang-en">Activity 11.2: Comparing Reducing &amp; Oxidizing Strengths</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> ทดลองปฏิกิริยาระหว่างโลหะกับไอออนของโลหะหลายคู่ เพื่อเรียงลำดับความสามารถในการเป็นตัวรีดิวซ์และตัวออกซิไดส์</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> โลหะ Mg, Zn, Fe, Cu และสารละลาย 0.1 M ของ MgSO<sub>4</sub>, ZnSO<sub>4</sub>, FeSO<sub>4</sub>, CuSO<sub>4</sub>, ถาดหลุมทดลอง</p>
+              <p><strong>สรุปผลการทดลอง:</strong> ลำดับความสามารถในการให้อิเล็กตรอน (ตัวรีดิวซ์) คือ <strong>Mg &gt; Zn &gt; Fe &gt; Cu</strong> และลำดับความสามารถในการรับอิเล็กตรอน (ตัวออกซิไดส์) คือ <strong>Cu<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup> &gt; Mg<sup>2+</sup></strong></p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Test multiple metal/metal-ion pairs to rank reducing and oxidizing agent strengths.</p>
+              <p><strong>Materials:</strong> Mg, Zn, Fe, Cu metals; 0.1 M MgSO<sub>4</sub>, ZnSO<sub>4</sub>, FeSO<sub>4</sub>, CuSO<sub>4</sub>; well plate.</p>
+              <p><strong>Conclusion:</strong> Reducing strength order: <strong>Mg &gt; Zn &gt; Fe &gt; Cu</strong>; Oxidizing strength order: <strong>Cu<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup> &gt; Mg<sup>2+</sup></strong>.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 11.2 -->
+      <article class="lesson-section" id="s11-2">
+        <h2><span class="sec-num">11.2</span> <span class="lang-th">การดุลสมการรีดอกซ์</span><span class="lang-en">Balancing Redox Equations</span></h2>
+        <p class="lang-th">สมการรีดอกซ์ที่ดุลแล้วต้องมีทั้ง<strong>จำนวนอะตอม</strong>และ<strong>ผลรวมประจุไฟฟ้า</strong>ของสารตั้งต้นและผลิตภัณฑ์เท่ากัน สามารถทำได้ 2 วิธีหลัก:</p>
+        <p class="lang-en">A balanced redox equation conserves both <strong>mass (atoms)</strong> and <strong>total charge</strong>. Two standard methods are used:</p>
+        <ol class="lang-th">
+          <li><strong>วิธีเลขออกซิเดชัน:</strong> หาเลขออกซิเดชันที่เพิ่มและลด → คูณไขว้ให้จำนวนอิเล็กตรอนที่ให้และรับเท่ากัน → ดุลอะตอมอื่น → ดุล O ด้วย H<sub>2</sub>O และดุล H ด้วย H<sup>+</sup> (ในกรด) หรือ OH<sup>-</sup> (ในเบส)</li>
+          <li><strong>วิธีครึ่งปฏิกิริยา (Half-Reaction):</strong> แยกเป็นครึ่งปฏิกิริยาออกซิเดชันและรีดักชัน → ดุลอะตอมและประจุด้วย H<sub>2</sub>O, H<sup>+</sup>/OH<sup>-</sup> และ e<sup>-</sup> ในแต่ละครึ่ง → ทำจำนวน e<sup>-</sup> ให้เท่ากันแล้วนำมารวมกัน</li>
+        </ol>
+        <ol class="lang-en">
+          <li><strong>Oxidation Number Method:</strong> Identify changes in oxidation state → cross-multiply to equalize electrons lost and gained → balance remaining atoms using H<sub>2</sub>O and H<sup>+</sup> (acidic) or OH<sup>-</sup> (basic).</li>
+          <li><strong>Half-Reaction Method:</strong> Split into oxidation and reduction half-reactions → balance atoms and charge with H<sub>2</sub>O, H<sup>+</sup>/OH<sup>-</sup>, and e<sup>-</sup> → equalize electrons and sum both halves.</li>
+        </ol>
+        <div class="formula-box">
+          <span class="lang-th">ตัวอย่าง (ในกรด):</span><span class="lang-en">Example (acidic medium):</span> &nbsp; MnO<sub>4</sub><sup>-</sup> + 5Fe<sup>2+</sup> + 8H<sup>+</sup> → Mn<sup>2+</sup> + 5Fe<sup>3+</sup> + 4H<sub>2</sub>O
+        </div>
+      </article>
+
+      <!-- 11.3 -->
+      <article class="lesson-section" id="s11-3">
+        <h2><span class="sec-num">11.3</span> <span class="lang-th">เซลล์เคมีไฟฟ้าและค่าศักย์ไฟฟ้ามาตรฐาน (E°)</span><span class="lang-en">Electrochemical Cells &amp; Standard Potential (E°)</span></h2>
+        <p class="lang-th">เซลล์เคมีไฟฟ้าแบ่งออกเป็น 2 ประเภทหลักตามทิศทางการเปลี่ยนรูปพลังงาน:</p>
+        <p class="lang-en">Electrochemical cells are classified into two main types based on energy conversion:</p>
+        <div class="table-wrap lang-th">
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อเปรียบเทียบ</th>
+                <th>เซลล์กัลวานิก (Galvanic Cell)</th>
+                <th>เซลล์อิเล็กโทรลิติก (Electrolytic Cell)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>การเปลี่ยนพลังงาน</td><td>พลังงานเคมี → พลังงานไฟฟ้า</td><td>พลังงานไฟฟ้า → พลังงานเคมี</td></tr>
+              <tr><td>ลักษณะปฏิกิริยา</td><td>เกิดเองได้ (E°<sub>cell</sub> &gt; 0)</td><td>ไม่เกิดเอง ต้องใช้แหล่งจ่ายไฟ (E°<sub>cell</sub> &lt; 0)</td></tr>
+              <tr><td>ขั้วแอโนด (ออกซิเดชัน)</td><td>ขั้วลบ (−)</td><td>ขั้วบวก (+)</td></tr>
+              <tr><td>ขั้วแคโทด (รีดักชัน)</td><td>ขั้วบวก (+)</td><td>ขั้วลบ (−)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap lang-en">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Galvanic (Voltaic) Cell</th>
+                <th>Electrolytic Cell</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Energy Conversion</td><td>Chemical → Electrical</td><td>Electrical → Chemical</td></tr>
+              <tr><td>Spontaneity</td><td>Spontaneous (E°<sub>cell</sub> &gt; 0)</td><td>Non-spontaneous (E°<sub>cell</sub> &lt; 0)</td></tr>
+              <tr><td>Anode (Oxidation)</td><td>Negative (−)</td><td>Positive (+)</td></tr>
+              <tr><td>Cathode (Reduction)</td><td>Positive (+)</td><td>Negative (−)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-box">
+          E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span class="lang-th">แผนภาพเซลล์: แอโนด | ไอออนแอโนด || ไอออนแคโทด | แคโทด</span>
+          <span class="lang-en">Cell Notation: Anode | Anode Ion || Cathode Ion | Cathode</span>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 560 250" width="540" height="240" role="img" aria-label="Zn-Cu Galvanic Cell Diagram">
+            <rect x="45" y="105" width="160" height="120" rx="8" fill="rgba(14,165,233,0.1)" stroke="#64748b" stroke-width="2"/>
+            <rect x="355" y="105" width="160" height="120" rx="8" fill="rgba(59,130,246,0.18)" stroke="#64748b" stroke-width="2"/>
+            <rect x="95" y="75" width="24" height="115" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+            <rect x="440" y="75" width="24" height="115" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+            <path d="M 165 145 L 165 78 Q 165 65 178 65 L 382 65 Q 395 65 395 78 L 395 145" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 107 75 L 107 32 L 250 32" fill="none" stroke="#0ea5e9" stroke-width="2.5"/>
+            <path d="M 310 32 L 452 32 L 452 75" fill="none" stroke="#0ea5e9" stroke-width="2.5"/>
+            <circle cx="280" cy="32" r="24" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5"/>
+            <text x="280" y="37" text-anchor="middle" font-size="13" font-weight="bold" fill="#0284c7" font-family="Prompt, sans-serif">+1.10V</text>
+            <text x="175" y="23" font-size="12" font-weight="bold" fill="#0ea5e9" font-family="Prompt, sans-serif">e⁻ flow →</text>
+            <text x="107" y="212" text-anchor="middle" font-size="13" fill="#475569" font-family="Prompt, sans-serif">Zn²⁺(aq)</text>
+            <text x="435" y="212" text-anchor="middle" font-size="13" fill="#475569" font-family="Prompt, sans-serif">Cu²⁺(aq)</text>
+            <text x="280" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857" font-family="Prompt, sans-serif">Salt Bridge (KCl)</text>
+            <text x="107" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#ef4444" font-family="Prompt, sans-serif">Anode (−): Zn → Zn²⁺ + 2e⁻</text>
+            <text x="435" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb" font-family="Prompt, sans-serif">Cathode (+): Cu²⁺ + 2e⁻ → Cu</text>
+          </svg>
+          <div class="diagram-caption">
+            <span class="lang-th">เซลล์กัลวานิก Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s) ให้ศักย์ไฟฟ้ามาตรฐาน +1.10 V</span>
+            <span class="lang-en">Galvanic cell Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s) producing a standard potential of +1.10 V.</span>
+          </div>
+        </div>
+        <p class="lang-th">ทดลองจับคู่ครึ่งเซลล์อื่น ๆ เพื่อคำนวณค่า E°<sub>cell</sub> อัตโนมัติได้ที่หน้า <a href="tools.html#ecell-calc">เครื่องคำนวณ E°cell</a></p>
+        <p class="lang-en">Pair different metal half-cells automatically in the <a href="tools.html#ecell-calc">E°cell Calculator</a>.</p>
+
+        <!-- IPST Activity 11.3 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 11.3</span>
+              <span class="lang-th">กิจกรรม 11.3 การทดลองวัดค่าศักย์ไฟฟ้าของเซลล์กัลวานิก</span>
+              <span class="lang-en">Activity 11.3: Measuring Galvanic Cell Potential</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> ต่อเซลล์กัลวานิก วัดค่าศักย์ไฟฟ้าของเซลล์ และระบุขั้วแอโนด-แคโทดจากเข็มโวลต์มิเตอร์</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> แผ่น Zn, แผ่น Cu, สารละลาย ZnSO<sub>4</sub> 1.0 M, CuSO<sub>4</sub> 1.0 M, สะพานเกลือ (กระดาษกรองชุบ KNO<sub>3</sub> อิ่มตัว), โวลต์มิเตอร์, สายไฟปากคีบ</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>จุ่มแผ่น Zn ใน ZnSO<sub>4</sub> และแผ่น Cu ใน CuSO<sub>4</sub> เชื่อมบีกเกอร์ทั้งสองด้วยสะพานเกลือ</li>
+                <li>ต่อสายไฟเข้ากับโวลต์มิเตอร์ สังเกตค่าความต่างศักย์ (ใกล้เคียง +1.10 V) และทดลองถอดสะพานเกลือออกเพื่อสังเกตผล</li>
+              </ol>
+              <p><strong>สรุปผล:</strong> เมื่อครบวงจรโวลต์มิเตอร์อ่านค่าได้เป็นบวก (Zn เป็นแอโนด, Cu เป็นแคโทด) และเมื่อถอดสะพานเกลือออกค่าศักย์ไฟฟ้าจะลดลงเป็น 0 ทันที</p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Assemble a galvanic cell, measure its cell potential, and identify anode/cathode terminals via voltmeter.</p>
+              <p><strong>Materials:</strong> Zn &amp; Cu strips, 1.0 M ZnSO<sub>4</sub>, 1.0 M CuSO<sub>4</sub>, salt bridge (filter paper soaked in saturated KNO<sub>3</sub>), voltmeter, alligator leads.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Place Zn in ZnSO<sub>4</sub> and Cu in CuSO<sub>4</sub>, connecting both beakers with the salt bridge.</li>
+                <li>Connect to the voltmeter, record the voltage (~+1.10 V), then lift the salt bridge to observe the drop to 0 V.</li>
+              </ol>
+              <p><strong>Conclusion:</strong> A complete circuit yields a positive potential (Zn = anode, Cu = cathode); removing the salt bridge breaks ion balance and stops current flow.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 11.4 -->
+      <article class="lesson-section" id="s11-4">
+        <h2><span class="sec-num">11.4</span> <span class="lang-th">ประโยชน์ของเซลล์เคมีไฟฟ้า</span><span class="lang-en">Applications of Electrochemical Cells</span></h2>
+        <ul class="lang-th">
+          <li><strong>แบตเตอรี่ปฐมภูมิ (ใช้แล้วทิ้ง):</strong> ถ่านไฟฉาย (เซลล์แห้ง), แบตเตอรี่แอลคาไลน์, แบตเตอรี่กระดุม</li>
+          <li><strong>แบตเตอรี่ทุติยภูมิ (ชาร์จซ้ำได้):</strong> แบตเตอรี่สะสมไฟฟ้าแบบตะกั่ว (รถยนต์), แบตเตอรี่ลิเทียมไอออน (สมาร์ทโฟน / รถยนต์ไฟฟ้า)</li>
+          <li><strong>เซลล์เชื้อเพลิง (Fuel Cell):</strong> เปลี่ยนพลังงานเคมีจาก H<sub>2</sub> และ O<sub>2</sub> เป็นไฟฟ้าโดยตรง ให้ผลิตภัณฑ์เป็นน้ำบริสุทธิ์</li>
+          <li><strong>การชุบโลหะด้วยไฟฟ้า:</strong> ต่อชิ้นงานที่<em>แคโทด (−)</em> และต่อโลหะที่ใช้ชุบที่<em>แอโนด (+)</em></li>
+          <li><strong>การป้องกันการผุกร่อนของโลหะ:</strong> การเคลือบผิว (ทาสี/ชุบสังกะสี) และวิธีแคโทดิก (ผูกโลหะที่มีค่า E° ต่ำกว่า เช่น Mg หรือ Zn ให้ผุกร่อนแทนเหล็ก)</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Primary Batteries (non-rechargeable):</strong> Dry cells, alkaline batteries, silver-oxide button cells.</li>
+          <li><strong>Secondary Batteries (rechargeable):</strong> Lead-acid car batteries, lithium-ion batteries (smartphones, EVs).</li>
+          <li><strong>Fuel Cells:</strong> Directly convert chemical energy from H<sub>2</sub> and O<sub>2</sub> into electricity with pure water as the byproduct.</li>
+          <li><strong>Electroplating:</strong> Connect the object to be plated at the <em>cathode (−)</em> and the plating metal at the <em>anode (+)</em>.</li>
+          <li><strong>Corrosion Prevention:</strong> Protective coatings (painting, galvanizing) and cathodic protection using sacrificial anodes (Mg or Zn).</li>
+        </ul>
+
+        <!-- IPST Activity 11.4 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 11.4</span>
+              <span class="lang-th">กิจกรรม 11.4 การทดลองชุบเหล็กด้วยสังกะสี (เซลล์อิเล็กโทรลิติก)</span>
+              <span class="lang-en">Activity 11.4: Electroplating Iron with Zinc</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> ทดลองชุบตะปูเหล็กด้วยโลหะสังกะสีโดยใช้หลักการเซลล์อิเล็กโทรลิติก และเขียนสมการเคมีที่ขั้วไฟฟ้าทั้งสองได้</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> ตะปูเหล็กขัดสะอาด, แผ่นสังกะสี (Zn), สารละลาย ZnSO<sub>4</sub> 0.5 M, แหล่งจ่ายไฟกระแสตรง (3–6 V), บีกเกอร์, สายไฟ</p>
+              <p><strong>วิธีทดลอง:</strong></p>
+              <ol>
+                <li>ต่อตะปูเหล็กเข้ากับ<strong>ขั้วลบ (แคโทด)</strong> และต่อแผ่น Zn เข้ากับ<strong>ขั้วบวก (แอโนด)</strong></li>
+                <li>จุ่มขั้วทั้งสองลงในสารละลาย ZnSO<sub>4</sub> เปิดไฟกระแสตรงประมาณ 5–10 นาที แล้วสังเกตผิวตะปูเหล็ก</li>
+              </ol>
+              <p><strong>ผลการทดลอง:</strong> มีชั้นโลหะสังกะสีสีเทาเงินเคลือบติดบนตะปูเหล็ก (แคโทด: Zn<sup>2+</sup> + 2e<sup>-</sup> → Zn) ขณะที่แผ่น Zn ค่อย ๆ กร่อนลง (แอโนด: Zn → Zn<sup>2+</sup> + 2e<sup>-</sup>)</p>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Electroplate an iron nail with zinc using an electrolytic cell and write both electrode half-reactions.</p>
+              <p><strong>Materials:</strong> Polished iron nail, Zn strip, 0.5 M ZnSO<sub>4</sub>, DC power supply (3–6 V), beaker, wires.</p>
+              <p><strong>Procedure:</strong></p>
+              <ol>
+                <li>Connect the iron nail to the <strong>negative terminal (cathode)</strong> and the Zn strip to the <strong>positive terminal (anode)</strong>.</li>
+                <li>Submerge both electrodes in ZnSO<sub>4</sub> and apply DC current for 5–10 minutes.</li>
+              </ol>
+              <p><strong>Expected Results:</strong> A silvery-gray zinc layer plates onto the iron nail (Cathode: Zn<sup>2+</sup> + 2e<sup>-</sup> → Zn) while the Zn anode dissolves (Anode: Zn → Zn<sup>2+</sup> + 2e<sup>-</sup>).</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- IPST Activity 11.5 -->
+        <details class="lab-card">
+          <summary>
+            <span><span class="lab-badge">🧪 สสวท. 11.5</span>
+              <span class="lang-th">กิจกรรม 11.5 การแยกสารละลายโพแทสเซียมไอโอไดด์ (KI) ด้วยไฟฟ้า</span>
+              <span class="lang-en">Activity 11.5: Electrolysis of Aqueous Potassium Iodide (KI)</span>
+            </span>
+          </summary>
+          <div class="lab-body">
+            <div class="lang-th">
+              <p><strong>จุดประสงค์:</strong> ทดลองแยกสารละลาย KI ด้วยไฟฟ้าและระบุผลิตภัณฑ์ที่เกิดขึ้นที่ขั้วแอโนดและแคโทด</p>
+              <p><strong>สารเคมีและอุปกรณ์:</strong> สารละลาย KI 0.5 M, ขั้วแกรไฟต์ 2 แท่ง, หลอดรูปตัวยู (U-tube), ฟีนอล์ฟทาลีน, น้ำแป้ง, แหล่งจ่ายไฟ DC (6 V)</p>
+              <p><strong>ผลการทดลอง:</strong></p>
+              <ul>
+                <li><strong>ขั้วแอโนด (+):</strong> เกิดสารละลายสีน้ำตาลของ I<sub>2</sub> (2I<sup>-</sup> → I<sub>2</sub> + 2e<sup>-</sup>) เมื่อหยดน้ำแป้งจะเปลี่ยนเป็นสีน้ำเงินเข้ม</li>
+                <li><strong>ขั้วแคโทด (−):</strong> เกิดฟองแก๊ส H<sub>2</sub> และ OH<sup>-</sup> (2H<sub>2</sub>O + 2e<sup>-</sup> → H<sub>2</sub> + 2OH<sup>-</sup>) เมื่อหยดฟีนอล์ฟทาลีนจะเปลี่ยนเป็นสีชมพู</li>
+              </ul>
+              <div class="lab-safety">⚠️ <strong>ความปลอดภัย:</strong> หลีกเลี่ยงการสูดดมไอไอโอดีน (I<sub>2</sub>) และปิดแหล่งจ่ายไฟก่อนถอดขั้วไฟฟ้าทุกครั้ง</div>
+            </div>
+            <div class="lang-en">
+              <p><strong>Objective:</strong> Perform electrolysis of aqueous KI and identify products formed at the anode and cathode.</p>
+              <p><strong>Materials:</strong> 0.5 M KI solution, 2 graphite electrodes, U-tube, phenolphthalein, starch solution, 6 V DC supply.</p>
+              <p><strong>Expected Results:</strong></p>
+              <ul>
+                <li><strong>Anode (+):</strong> Brown I<sub>2</sub> forms (2I<sup>-</sup> → I<sub>2</sub> + 2e<sup>-</sup>), turning deep blue-black with starch.</li>
+                <li><strong>Cathode (−):</strong> H<sub>2</sub> gas bubbles and OH<sup>-</sup> form (2H<sub>2</sub>O + 2e<sup>-</sup> → H<sub>2</sub> + 2OH<sup>-</sup>), turning pink with phenolphthalein.</li>
+              </ul>
+              <div class="lab-safety">⚠️ <strong>Safety:</strong> Avoid inhaling iodine vapor and switch off the DC supply before disconnecting leads.</div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 11.5 -->
+      <article class="lesson-section" id="s11-5">
+        <h2><span class="sec-num">11.5</span> <span class="lang-th">เทคโนโลยีที่เกี่ยวข้องกับเคมีไฟฟ้า</span><span class="lang-en">Modern Electrochemical Technologies</span></h2>
+        <p class="lang-th">ความรู้ด้านเคมีไฟฟ้าถูกนำมาต่อยอดในนวัตกรรมสมัยใหม่ เช่น:</p>
+        <p class="lang-en">Electrochemistry powers cutting-edge clean energy and industrial innovations:</p>
+        <ul class="lang-th">
+          <li><strong>แบตเตอรี่โซลิดสเตต (Solid-State Battery):</strong> ใช้สารอิเล็กโทรไลต์ของแข็ง เพิ่มความปลอดภัยและความจุพลังงาน</li>
+          <li><strong>อิเล็กโทรไดอะลิซิส (Electrodialysis):</strong> การทำน้ำจืดจากน้ำทะเลและแยกไอออนในอุตสาหกรรม</li>
+          <li><strong>การสังเคราะห์สารเคมีสีเขียวด้วยไฟฟ้า (Electrosynthesis):</strong> ลดการใช้สารเคมีอันตรายและลดของเสียสู่สิ่งแวดล้อม</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Solid-State Batteries:</strong> Replace liquid electrolytes with solid ones for higher safety and energy density.</li>
+          <li><strong>Electrodialysis:</strong> Desalinating seawater and selectively separating ions in industrial processes.</li>
+          <li><strong>Green Electrosynthesis:</strong> Driving chemical synthesis with electricity to minimize hazardous reagents and waste.</li>
+        </ul>
+        <div class="btn-group" style="margin-top:1.4rem;">
+          <a class="btn btn-primary" href="tools.html">
+            <span class="lang-th">ไปที่เครื่องมือคำนวณ &amp; รวมสูตร →</span>
+            <span class="lang-en">Open Calculators &amp; Formula Sheet →</span>
+          </a>
+          <a class="btn btn-outline" href="quiz.html">
+            <span class="lang-th">ทำแบบทดสอบบทที่ 11</span>
+            <span class="lang-en">Take Chapter 11 Quiz</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Chapter 11 Educational Videos -->
+      <article class="lesson-section" id="s11-videos">
+        <h2><span class="sec-num">🎬</span> <span class="lang-th">วิดีโอประกอบการเรียน บทที่ 11 (Project 14 สสวท.)</span><span class="lang-en">Chapter 11 Video Lessons (IPST Project 14)</span></h2>
+        <p class="lang-th">คลิกเล่นวิดีโอทบทวนเนื้อหาบทที่ 11 เรื่องเคมีไฟฟ้า หรือกดเปิดรับชมเต็มจอผ่าน YouTube</p>
+        <p class="lang-en">Play these official IPST Project 14 video lessons on Electrochemistry directly or open them on YouTube.</p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/Q3tHXEwcQPQ" title="เลขออกซิเดชัน - Proj14" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3><span class="lang-th">11.1 เลขออกซิเดชัน</span><span class="lang-en">11.1 Oxidation Numbers</span></h3>
+              <p><span class="lang-th">หลักการกำหนดและหาเลขออกซิเดชันของธาตุในสารประกอบและไอออน</span><span class="lang-en">Rules for assigning oxidation numbers in molecules and ions.</span></p>
+              <a class="video-ext-link" href="https://www.youtube.com/watch?v=Q3tHXEwcQPQ" target="_blank" rel="noopener noreferrer"><span class="lang-th">▶️ เปิดดูบน YouTube</span><span class="lang-en">▶️ Watch on YouTube</span></a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/bZuvxgTSOns" title="การดุลสมการรีดอกซ์โดยวิธีเลขออกซิเดชัน - Proj14" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3><span class="lang-th">11.2 การดุลสมการรีดอกซ์</span><span class="lang-en">11.2 Balancing Redox Equations</span></h3>
+              <p><span class="lang-th">ขั้นตอนการดุลสมการรีดอกซ์โดยวิธีเลขออกซิเดชันทีละขั้น</span><span class="lang-en">Step-by-step redox balancing using the oxidation number method.</span></p>
+              <a class="video-ext-link" href="https://www.youtube.com/watch?v=bZuvxgTSOns" target="_blank" rel="noopener noreferrer"><span class="lang-th">▶️ เปิดดูบน YouTube</span><span class="lang-en">▶️ Watch on YouTube</span></a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/v-RrpwdVQyE" title="องค์ประกอบของเซลล์เคมีไฟฟ้า - Proj14" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3><span class="lang-th">11.3 องค์ประกอบของเซลล์เคมีไฟฟ้า</span><span class="lang-en">11.3 Electrochemical Cell Components</span></h3>
+              <p><span class="lang-th">การทำงานของครึ่งเซลล์ ขั้วแอโนด-แคโทด และสะพานเกลือ</span><span class="lang-en">How half-cells, anode/cathode electrodes, and salt bridges work.</span></p>
+              <a class="video-ext-link" href="https://www.youtube.com/watch?v=v-RrpwdVQyE" target="_blank" rel="noopener noreferrer"><span class="lang-th">▶️ เปิดดูบน YouTube</span><span class="lang-en">▶️ Watch on YouTube</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="lang-th"><strong>สื่อการเรียนรู้รายวิชา เคมี เล่ม 4</strong> — บทที่ 11 เคมีไฟฟ้า</span>
+        <span class="lang-en"><strong>Chemistry Volume 4</strong> — Chapter 11: Electrochemistry</span>
+      </div>
+      <div>
+        <a href="index.html"><span class="lang-th">หน้าหลัก</span><span class="lang-en">Home</span></a> &nbsp;•&nbsp;
+        <a href="chapter10.html"><span class="lang-th">บทที่ 10</span><span class="lang-en">Ch.10</span></a> &nbsp;•&nbsp;
+        <a href="tools.html"><span class="lang-th">เครื่องมือ</span><span class="lang-en">Tools</span></a> &nbsp;•&nbsp;
+        <a href="quiz.html"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
