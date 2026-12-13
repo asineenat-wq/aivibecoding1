@@ -961,6 +961,14 @@
   // =========================================================================
   const BOT_KB = [
     {
+      keywords: ['ครู', 'ผู้สอน', 'ผู้จัดทำ', 'ศินีนาถ', 'จันดี', 'อาจารย์', 'teacher', 'instructor', 'author', 'sineenat'],
+      th: 'ครูผู้สอนประจำรายวิชาเคมี เล่ม 4 บนเว็บไซต์นี้คือ <strong>ครูศินีนาถ จันดี</strong> ครับ 👩‍🏫',
+      en: 'The instructor for this Chemistry Vol. 4 learning hub is <strong>Kru Sineenat Chandee</strong> 👩‍🏫.',
+      link: 'index.html',
+      linkTh: 'ไปที่หน้าหลัก →',
+      linkEn: 'Go to Home →'
+    },
+    {
       keywords: ['เว็บ', 'รายวิชา', 'เคมี เล่ม 4', 'มีอะไรบ้าง', 'เนื้อหา', 'ภาพรวม', 'สารบัญ', 'overview', 'about', 'website', 'chemistry 4', 'menu', 'สวัสดี', 'hello', 'hi', 'ช่วย'],
       th: 'เว็บไซต์นี้เป็นสื่อการเรียนรู้รายวิชา <strong>เคมี เล่ม 4 (ม.5 สสวท.)</strong> ประกอบด้วย 6 หน้าหลัก:<br>• <strong>บทที่ 10 กรด-เบส</strong> (10.1–10.9 + กิจกรรม สสวท. 10.1–10.5 + วิดีโอ)<br>• <strong>บทที่ 11 เคมีไฟฟ้า</strong> (11.1–11.5 + กิจกรรม สสวท. 11.1–11.5 + วิดีโอ)<br>• <strong>แผนการสอน 6E + BCG Model</strong><br>• <strong>เครื่องมือคำนวณ &amp; รวมสูตร</strong> และ <strong>แบบทดสอบ 16 ข้อ</strong>',
       en: 'This website is a <strong>Chemistry Vol. 4 (Grade 11 IPST)</strong> learning hub featuring:<br>• <strong>Ch.10 Acids &amp; Bases</strong> (10.1–10.9 + IPST labs + videos)<br>• <strong>Ch.11 Electrochemistry</strong> (11.1–11.5 + IPST labs + videos)<br>• <strong>6E + BCG Lesson Plans</strong><br>• <strong>Calculators &amp; Formula Sheet</strong> and a <strong>16-question Quiz</strong>.',
