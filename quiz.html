@@ -24,6 +24,7 @@
         <li><a href="lesson-plan.html"><span class="lang-th">แผนการสอน 6E+BCG</span><span class="lang-en">6E+BCG Plan</span></a></li>
         <li><a href="tools.html"><span class="lang-th">เครื่องมือ &amp; สูตร</span><span class="lang-en">Tools &amp; Formulas</span></a></li>
         <li><a href="quiz.html" class="active"><span class="lang-th">แบบทดสอบ</span><span class="lang-en">Quiz</span></a></li>
+        <li><a href="students.html"><span class="lang-th">บันทึกนักเรียน</span><span class="lang-en">Students</span></a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">🌐 EN</button>
@@ -76,10 +77,16 @@
           <span id="quizScore" style="color:var(--primary-dark);">0 / 16</span>
         </div>
       </div>
-      <button type="button" class="btn btn-outline" id="quizResetBtn">
-        <span class="lang-th">เริ่มทำใหม่อีกครั้ง</span>
-        <span class="lang-en">Reset Quiz</span>
-      </button>
+      <div class="btn-group">
+        <a href="students.html" class="btn btn-primary">
+          <span class="lang-th">💾 บันทึกคะแนนลง Google Sheets</span>
+          <span class="lang-en">💾 Save Score to Google Sheets</span>
+        </a>
+        <button type="button" class="btn btn-outline" id="quizResetBtn">
+          <span class="lang-th">เริ่มทำใหม่อีกครั้ง</span>
+          <span class="lang-en">Reset Quiz</span>
+        </button>
+      </div>
     </div>
 
     <!-- Quiz Questions Injected by js/main.js -->

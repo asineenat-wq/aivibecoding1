@@ -862,6 +862,9 @@
       const scoreEl = document.getElementById('quizScore');
       const progEl = document.getElementById('quizProgress');
       if (scoreEl) scoreEl.textContent = score + ' / ' + total;
+      if (answered > 0) {
+        localStorage.setItem('chem4-last-quiz', score + ' / ' + total);
+      }
       if (progEl) {
         progEl.textContent = en
           ? 'Answered ' + answered + ' of ' + total + ' questions'
@@ -1103,6 +1106,14 @@
       link: 'chapter10.html#s10-exercises',
       linkTh: 'ไปทำแบบฝึกหัดบทที่ 10 →',
       linkEn: 'Open Ch.10 Exercises →'
+    },
+    {
+      keywords: ['google sheet', 'google sheets', 'sheet id', 'นักเรียน', 'บันทึกคะแนน', 'ส่งคะแนน', 'ข้อมูลนักเรียน', 'csv', 'student', 'record'],
+      th: 'หน้า<strong>บันทึกนักเรียน (Google Sheets ID)</strong> ใช้สำหรับบันทึกชื่อ-สกุล เลขที่ ห้อง คะแนนแบบทดสอบ และผลการเรียนรู้ สามารถกรอก <strong>Google Sheets ID</strong> เพื่อดึงข้อมูลจากชีต เชื่อมต่อ Apps Script เพื่อส่งข้อมูลอัตโนมัติ หรือส่งออกเป็นไฟล์ CSV ได้ทันที',
+      en: 'The <strong>Students (Google Sheets ID)</strong> page records student names, IDs, classes, and quiz scores—supporting live Sheet ID reading, Apps Script auto-saving, local backup, and CSV export.',
+      link: 'students.html',
+      linkTh: 'เปิดระบบบันทึกนักเรียน →',
+      linkEn: 'Open Student Records →'
     },
     {
       keywords: ['แบบทดสอบ', 'ข้อสอบ', 'คำถาม', 'คะแนน', 'quiz', 'test', 'exam'],
