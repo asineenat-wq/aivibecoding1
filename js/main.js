@@ -1256,11 +1256,11 @@
     },
     {
       keywords: ['วิดีโอ', 'คลิป', 'youtube', 'project 14', 'proj14', 'video'],
-      th: 'เว็บไซต์มี<strong>วิดีโอการสอนจาก Project 14 (สสวท.)</strong> ทั้งหมด 6 คลิป:<br>• <strong>บทที่ 10:</strong> คู่กรด-เบส, pH สารละลายกรด-เบส, การไทเทรตกรด-เบส<br>• <strong>บทที่ 11:</strong> เลขออกซิเดชัน, การดุลสมการรีดอกซ์, องค์ประกอบเซลล์เคมีไฟฟ้า',
-      en: 'The site embeds <strong>6 official IPST Project 14 YouTube videos</strong>: 3 for Chapter 10 (Conjugate Pairs, pH, Titration) and 3 for Chapter 11 (Oxidation Numbers, Redox Balancing, Cell Components).',
+      th: 'เว็บไซต์มี<strong>วิดีโอการสอนจาก Project 14 (สสวท.) ครบทุกหัวข้อรวม 18 คลิป</strong>:<br>• <strong>บทที่ 10 (10 คลิป • 10.1–10.9):</strong> ทฤษฎีกรด-เบส, คู่กรด-เบส, การแตกตัวกรด-เบสแก่/อ่อน, สมบัติเกลือ, pH, ปฏิกิริยากรด-เบส, ไทเทรต, บัฟเฟอร์ และการประยุกต์ใช้<br>• <strong>บทที่ 11 (8 คลิป • 11.1–11.5):</strong> เลขออกซิเดชัน, ดุลสมการ 2 วิธี, เซลล์เคมีไฟฟ้า, แบตเตอรี่, ชุบโลหะ, แยกสลายด้วยไฟฟ้า และเทคโนโลยีเคมีไฟฟ้า',
+      en: 'The site embeds <strong>18 official IPST Project 14 YouTube videos covering every topic</strong>: 10 videos for Chapter 10 (10.1–10.9) and 8 videos for Chapter 11 (11.1–11.5).',
       link: 'chapter10.html#s10-videos',
-      linkTh: 'ดูวิดีโอบทที่ 10 →',
-      linkEn: 'Watch Ch.10 Videos →'
+      linkTh: 'ดูวิดีโอบทที่ 10 (10 คลิป) →',
+      linkEn: 'Watch Ch.10 Videos (10) →'
     },
     {
       keywords: ['ธีม', 'โหมด', 'กลางวัน', 'กลางคืน', 'ภาษา', 'ตัวอักษร', 'template', 'dark', 'light', 'font', 'theme', 'language'],
