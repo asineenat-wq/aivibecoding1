@@ -1015,9 +1015,11 @@
         rows.unshift(record);
         localStorage.setItem('chem4-student-records', JSON.stringify(rows));
 
+        const DEFAULT_SHEET_ID = '1zKacU-BNAERCLZ0anw4mxDDfmjsIPkCBMX7O1EWCaLo';
         const DEFAULT_GS_WEBAPP = 'https://script.google.com/macros/s/AKfycbxBcTZoQeLtAZ2P7RNeYYZqYnBnWYM7IsIraEio-j4A2KK5mcgrNomCiiBW2gS3n2Xd/exec';
         let gsCfg = {};
         try { gsCfg = JSON.parse(localStorage.getItem('chem4-gs-config') || '{}'); } catch (e) {}
+        const targetSheetId = gsCfg.sheetId || DEFAULT_SHEET_ID;
         const targetWebAppUrl = gsCfg.webAppUrl || DEFAULT_GS_WEBAPP;
 
         if (targetWebAppUrl) {
@@ -1027,7 +1029,7 @@
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
-              sheetId: gsCfg.sheetId || '',
+              sheetId: targetSheetId,
               sheetName: gsCfg.sheetName || 'Sheet1',
               timestamp: record.timestamp,
               studentId: record.studentId,
